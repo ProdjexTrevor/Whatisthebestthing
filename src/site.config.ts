@@ -26,18 +26,22 @@ export const site = {
 export const topics = {
   connect: {
     label: 'Connect',
+    seoTitle: 'Connect: stories about reaching out and hard conversations',
     blurb: 'Walk into the next conversation expecting something good to come of it.',
   },
   relate: {
     label: 'Relate',
+    seoTitle: 'Relate: seeing the best in people',
     blurb: "Listen for the best in someone's story before reaching for the worst.",
   },
   gather: {
     label: 'Gather',
+    seoTitle: 'Gather: hosting, traditions and simple get-togethers',
     blurb: 'Open the door, set the table, and make room for moments worth keeping.',
   },
   'build-up': {
     label: 'Build up',
+    seoTitle: 'Build up: encouraging the people around you',
     blurb: 'Say the encouraging thing out loud. Then help make it true.',
   },
 } as const;

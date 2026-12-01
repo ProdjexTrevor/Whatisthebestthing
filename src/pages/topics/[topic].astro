@@ -13,6 +13,6 @@ const t = topics[topic];
 const stories = await getStories((s) => s.data.topic === topic);
 ---
 
-<Base title={t.label} description={t.blurb}>
+<Base title={t.seoTitle} description={`${t.blurb} Essays and stories about what happens when we ask: what is the best thing that could happen?`}>
   <StoryList eyebrow="Topic" heading={t.label} intro={t.blurb} stories={stories} activeTopic={topic} />
 </Base>

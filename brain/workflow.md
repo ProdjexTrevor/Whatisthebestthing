@@ -38,6 +38,9 @@ Claude will:
 - [ ] Every fact, number or quote is in [sources.md](sources.md) with a link
 - [ ] Anyone named or recognizable has said OK (see [stories/README.md](stories/README.md))
 - [ ] Has a pull quote (`>`) and a `tryIt`
+- [ ] Search: `keyword`, `seoTitle` (under 60 characters) and `description` (120–155) filled in
+- [ ] Keyword appears naturally in the first 100 words and one subheading
+- [ ] 2–3 links to other pieces on the site
 - [ ] Preview it with `npm run dev`
 
 ### 6. Publish

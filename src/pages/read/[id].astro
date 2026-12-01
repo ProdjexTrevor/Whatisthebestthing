@@ -19,9 +19,52 @@ const related = [
   ...all.filter((s) => s.id !== story.id && s.data.topic === d.topic),
   ...all.filter((s) => s.id !== story.id && s.data.topic !== d.topic),
 ].slice(0, 2);
+
+const url = new URL(`/read/${story.id}/`, Astro.site).toString();
+const description = d.description ?? d.dek;
+const image = new URL(d.cover ?? '/og-default.png', Astro.site).toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': d.format === 'video' ? 'VideoObject' : 'Article',
+    ...(d.format === 'video'
+      ? { name: d.title, description, uploadDate: d.date.toISOString(), thumbnailUrl: image, ...(d.video ? { embedUrl: d.video } : {}) }
+      : {
+          headline: d.title,
+          description,
+          image,
+          datePublished: d.date.toISOString(),
+          dateModified: (d.updated ?? d.date).toISOString(),
+          author: { '@type': d.author === 'What is the Best' ? 'Organization' : 'Person', name: d.author },
+          publisher: { '@type': 'Organization', name: 'What is the Best', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', Astro.site).toString() } },
+          mainEntityOfPage: url,
+          articleSection: topics[d.topic].label,
+          ...(d.keyword ? { keywords: d.keyword } : {}),
+        }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: topics[d.topic].label, item: new URL(`/topics/${d.topic}/`, Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
 ---
 
-<Base title={d.title} description={d.dek} image={d.cover}>
+<Base
+  title={d.seoTitle ?? d.title}
+  exactTitle={!!d.seoTitle}
+  description={description}
+  image={d.cover}
+  imageAlt={d.coverAlt}
+  type="article"
+  published={d.date}
+  modified={d.updated}
+  jsonLd={jsonLd}
+>
   <article>
     <header class="narrow head">
       <p class="eyebrow">
@@ -29,7 +72,10 @@ const related = [
       </p>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
-      <p class="byline">By {d.author} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></p>
+      <p class="byline">
+        By {d.author} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></>}
+      </p>
     </header>
 
     <div class="wrap">

@@ -16,6 +16,9 @@ Add a file, push it to GitHub, and it appears on the site.
 ---
 title: Twelve neighbors, one long table
 dek: One sentence that makes someone want to read it.
+keyword: how to host a neighborhood dinner
+seoTitle: How to host a neighborhood dinner (for 12 people)
+description: What happened when we invited the whole street to one long table — and a simple plan for hosting a neighborhood dinner of your own.
 date: 2026-12-08
 author: Your Name
 topic: gather          # connect, relate, gather or build-up
@@ -45,6 +48,9 @@ More writing.
 | --- | --- |
 | `title` | The headline. Keep it short and specific. |
 | `dek` | The one-line summary under the title and on cards. |
+| `keyword` | The one phrase people might search to find this piece. See `brain/07-seo.md`. |
+| `seoTitle` | The title Google shows. Under 60 characters, includes the keyword. Leave out if `title` already works for search. |
+| `description` | The summary Google shows under the link. 120–155 characters. |
 | `date` | Publish date, as `YYYY-MM-DD`. Newest shows first. |
 | `topic` | Which of the four themes it belongs to (see below). |
 | `format` | `essay` (a reflection), `story` (something that happened), or `video`. |
@@ -65,6 +71,7 @@ More writing.
 - **One pull quote per piece.** Use a single `>` line for the sentence you'd want someone to screenshot.
 - **End with an action.** The `tryIt` box should be something a reader could do tomorrow.
 - **Aim for 600–1,500 words.** Reading time is calculated automatically.
+- **Write to be found.** Fill in `keyword`, `seoTitle` and `description`, use the keyword naturally early on, and link to 2–3 other pieces. Full guide: `brain/07-seo.md`.
 
 ## Other things you can edit
 

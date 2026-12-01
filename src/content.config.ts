@@ -10,7 +10,18 @@ const stories = defineCollection({
     title: z.string(),
     // One-sentence summary shown under the title and on cards.
     dek: z.string(),
+
+    // --- Search (see brain/07-seo.md) ---
+    // The main search phrase this piece should be found for, e.g. "how to host a simple dinner party".
+    keyword: z.string().optional(),
+    // Title shown in Google results and browser tabs, if different from `title`. Under 60 characters.
+    seoTitle: z.string().max(60, 'seoTitle should be under 60 characters').optional(),
+    // The summary shown under the link in Google results. 120–155 characters. Falls back to `dek`.
+    description: z.string().max(160, 'description should be under 160 characters').optional(),
+
     date: z.coerce.date(),
+    // Set when you make a real update to a published piece.
+    updated: z.coerce.date().optional(),
     author: z.string().default('What is the Best'),
     topic: z.enum(['connect', 'relate', 'gather', 'build-up']),
     format: z.enum(['essay', 'story', 'video']).default('essay'),
@@ -25,6 +36,9 @@ const stories = defineCollection({
     featured: z.boolean().default(false),
     // Drafts are hidden from the live site.
     draft: z.boolean().default(false),
+  }).refine((d) => !d.cover || !!d.coverAlt, {
+    message: 'Add coverAlt (a short description of the photo) whenever you add a cover',
+    path: ['coverAlt'],
   }),
 });
 

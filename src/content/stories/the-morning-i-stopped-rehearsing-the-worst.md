@@ -1,6 +1,9 @@
 ---
 title: The morning I stopped rehearsing the worst
 dek: What changed when one question replaced the conversation I'd been having with myself for years.
+keyword: how to stop thinking about the worst case scenario
+seoTitle: How to stop thinking about the worst-case scenario
+description: For years I rehearsed the worst before every call and meeting. Then I tried one question instead. Here is what changed, and how to try it.
 date: 2027-01-05
 author: What is the Best
 topic: connect

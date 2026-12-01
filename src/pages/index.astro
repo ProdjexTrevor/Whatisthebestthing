@@ -16,7 +16,25 @@ const icons: Record<string, string> = {
 };
 ---
 
-<Base>
+<Base
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'What is the Best',
+      alternateName: 'What is the best thing that could happen?',
+      url: new URL('/', Astro.site).toString(),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'What is the Best',
+      url: new URL('/', Astro.site).toString(),
+      logo: new URL('/favicon.svg', Astro.site).toString(),
+      description: 'Writing, stories, video and small apps about one question: what is the best thing that could happen?',
+    },
+  ]}
+>
   <section class="hero wrap">
     <svg class="hero-sun" aria-hidden="true" viewBox="0 0 1200 520">
       <circle cx="600" cy="520" r="430" fill="none" stroke="#E8613C" stroke-opacity="0.10" stroke-width="2"></circle>

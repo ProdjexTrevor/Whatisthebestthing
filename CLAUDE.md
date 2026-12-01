@@ -12,6 +12,7 @@ Read, in this order:
 3. `brain/04-pillars.md` and `brain/05-formats.md`
 4. Any story notes in `brain/stories/` the owner points to
 5. `brain/02-audience.md` when choosing an angle
+6. `brain/07-seo.md` — every post is written to be found in search
 
 ## Hard rules for content
 
@@ -31,6 +32,9 @@ Posts live in `src/content/stories/<kebab-case-title>.md`. The front matter must
 ```yaml
 title: string
 dek: one sentence
+keyword: the one search phrase this piece targets (from the idea bank's Target search)
+seoTitle: under 60 characters, contains the keyword (omit only if `title` already does)
+description: 120–155 characters, keyword once, says what the reader gets
 date: YYYY-MM-DD        # planned publish date from brain/calendar.csv
 author: string          # default: What is the Best
 topic: connect | relate | gather | build-up
@@ -42,6 +46,18 @@ draft: true
 ```
 
 The first paragraph gets a drop cap, so it must start with a letter (not a quote mark).
+
+## Search (SEO) rules for every post
+
+Follow `brain/07-seo.md`. In short:
+- The display `title` stays in brand voice; `seoTitle` and `description` carry the search phrase.
+- Keyword in the first 100 words, naturally. Never more than 3–4 times per 1,000 words.
+- At least one `##` subheading phrased the way people search (often a question).
+- A clear, practical answer to the search somewhere in the piece (after the opening scene).
+- 2–3 internal links to other posts or `/host/`, with descriptive link text. Link only to pages that exist.
+- File name = short, readable, close to the keyword. Never rename a published post's file.
+- Don't target a keyword another post already uses — check the idea bank.
+- Readability wins: if an SEO change makes a sentence worse, don't make it.
 
 ## Keep the brain up to date
 
