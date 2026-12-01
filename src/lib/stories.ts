@@ -15,7 +15,7 @@ export function minutesToRead(story: Story): number {
   return Math.max(1, Math.round(words / 230));
 }
 
-const formatLabels = { essay: 'Essay', story: 'Story', video: 'Video' } as const;
+const formatLabels = { essay: 'Essay', story: 'Story', activity: 'Activity', video: 'Video' } as const;
 
 export function metaLine(story: Story): string {
   const label = formatLabels[story.data.format];

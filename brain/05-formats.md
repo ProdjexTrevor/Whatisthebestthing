@@ -1,7 +1,7 @@
 # Formats
 
 Each format has a job, a length and a shape. The site's `format` field supports `essay`,
-`story` and `video`; the questions live in `src/data/questions.ts` and the weekly email.
+`story`, `activity` and `video`; the questions live in `src/data/questions.ts` and the weekly email.
 
 ## Essay — `format: essay`
 **Job:** a reflection that reframes something ordinary.
@@ -20,6 +20,13 @@ Each format has a job, a length and a shape. The site's `format` field supports 
 **Length:** 600–1,200 words.
 **Shape:** setup → the moment of choice → what happened → what they'd tell you now.
 Can be yours or someone else's (with their permission — see [stories/README.md](stories/README.md)).
+
+## Activity — `format: activity`
+**Job:** something to *do* with the question — a challenge, a list of prompts, a plan for a gathering.
+**Length:** 600–1,200 words.
+**Shape:** short opening scene (why this helps) → what you need → the steps or the list → how to
+make it your own → pull quote → `tryIt` (the very first step).
+**Good for search:** activities answer "ideas", "prompts" and "how to" searches directly.
 
 ## Video — `format: video`
 **Job:** the question asked out loud, on camera.

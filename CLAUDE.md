@@ -22,7 +22,7 @@ Read, in this order:
 - **Never set `draft: false`** or remove a draft flag unless the owner explicitly asks to publish.
 - **Never use a story about another person** whose story file says `permission: not yet`.
 - No emoji, no hashtags, no clickbait headlines. Sentence-case titles.
-- Every essay or story has exactly one pull quote (a single `>` line) and a `tryIt`.
+- Every essay, story or activity has exactly one pull quote (a single `>` line) and a `tryIt`.
 
 ## Post files
 
@@ -38,7 +38,7 @@ description: 120–155 characters, keyword once, says what the reader gets
 date: YYYY-MM-DD        # planned publish date from brain/calendar.csv
 author: string          # default: What is the Best
 topic: connect | relate | gather | build-up
-format: essay | story | video
+format: essay | story | activity | video
 tryIt: one doable action
 featured: false
 draft: true

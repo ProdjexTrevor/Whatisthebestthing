@@ -22,7 +22,7 @@ description: What happened when we invited the whole street to one long table �
 date: 2026-12-08
 author: Your Name
 topic: gather          # connect, relate, gather or build-up
-format: story          # essay, story or video
+format: story          # essay, story, activity or video
 tryIt: Invite one neighbor over this week, even just for coffee.
 featured: false        # true pins it to the top of the homepage
 draft: true            # false = live on the site
@@ -53,7 +53,7 @@ More writing.
 | `description` | The summary Google shows under the link. 120–155 characters. |
 | `date` | Publish date, as `YYYY-MM-DD`. Newest shows first. |
 | `topic` | Which of the four themes it belongs to (see below). |
-| `format` | `essay` (a reflection), `story` (something that happened), or `video`. |
+| `format` | `essay` (a reflection), `story` (something that happened), `activity` (something to do: prompts, a challenge, a plan), or `video`. |
 | `tryIt` | The "Try it this week" prompt at the end. One small, doable action. |
 | `cover` | Optional photo. Put the image in `public/images/` and write `/images/file-name.jpg`. Without one, the site draws a simple illustration for the topic. |
 | `video` | For videos: the **embed** link. On YouTube: Share → Embed, and copy the `src` address. |

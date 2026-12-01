@@ -24,7 +24,7 @@ const stories = defineCollection({
     updated: z.coerce.date().optional(),
     author: z.string().default('What is the Best'),
     topic: z.enum(['connect', 'relate', 'gather', 'build-up']),
-    format: z.enum(['essay', 'story', 'video']).default('essay'),
+    format: z.enum(['essay', 'story', 'activity', 'video']).default('essay'),
     // For videos: a YouTube or Vimeo *embed* URL.
     video: z.string().url().optional(),
     // Optional cover photo: put the file in public/images/ and write "/images/name.jpg".

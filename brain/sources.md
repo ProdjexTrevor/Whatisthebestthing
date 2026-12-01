@@ -15,7 +15,7 @@ Add a row with:
 
 | What it says (in our words) | Source | Link | Checked | Used in |
 | --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| In the U.S., call or text 988 to reach the Suicide and Crisis Lifeline | 988 Suicide & Crisis Lifeline | https://988lifeline.org | [[YOU: confirm date]] | hosting-during-a-hard-season |
 
 ## Quotes
 
