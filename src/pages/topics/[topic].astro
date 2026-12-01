@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryList from '../../components/StoryList.astro';
+import { getStories } from '../../lib/stories';
+import { topics, type TopicId } from '../../site.config';
+
+export function getStaticPaths() {
+  return Object.keys(topics).map((topic) => ({ params: { topic } }));
+}
+
+const topic = Astro.params.topic as TopicId;
+const t = topics[topic];
+const stories = await getStories((s) => s.data.topic === topic);
+---
+
+<Base title={t.label} description={t.blurb}>
+  <StoryList eyebrow="Topic" heading={t.label} intro={t.blurb} stories={stories} activeTopic={topic} />
+</Base>

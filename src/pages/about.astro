@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { topics } from '../site.config';
+---
+
+<Base title="About" description="Why one question — what is the best thing that could happen? — is worth asking every day.">
+  <section class="narrow head">
+    <p class="eyebrow">About</p>
+    <h1>One question, asked every day.</h1>
+  </section>
+
+  <div class="narrow prose about">
+    <p>Most of us run a quiet rehearsal of the worst. The meeting that goes badly, the invitation that gets turned down, the plan that falls apart. It feels like being prepared, but mostly it keeps us apart.</p>
+    <p>This site is built around a different first question: <em>what is the best thing that could happen?</em> Not as wishful thinking, but as a practice — something to ask before a hard conversation, before opening the door, before deciding whether to reach out at all.</p>
+    <p>What happens to a life, a family or a neighborhood when people keep asking it? That's what we're here to find out, through writing, stories, films and a few small apps that make it easier to connect, gather and build each other up.</p>
+    <h2>What you'll find here</h2>
+    <ul>
+      {Object.values(topics).map((t) => (
+        <li><strong>{t.label}.</strong> {t.blurb}</li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 80px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .head h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6vw, 80px); line-height: 1; letter-spacing: -0.02em; }
+  .about { padding-bottom: 96px; }
+</style>

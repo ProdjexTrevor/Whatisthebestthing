@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryList from '../../components/StoryList.astro';
+import { getStories } from '../../lib/stories';
+
+const stories = await getStories((s) => s.data.format !== 'video');
+---
+
+<Base title="Read" description="Essays and true stories from people practicing the question.">
+  <StoryList
+    eyebrow="Read"
+    heading="Stories & writing"
+    intro="Essays and true stories from people practicing one question: what is the best thing that could happen?"
+    stories={stories}
+  />
+</Base>

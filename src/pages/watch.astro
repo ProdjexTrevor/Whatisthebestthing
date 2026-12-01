@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import StoryList from '../components/StoryList.astro';
+import { getStories } from '../lib/stories';
+
+const videos = await getStories((s) => s.data.format === 'video');
+---
+
+<Base title="Watch" description="Short films of the question asked out loud.">
+  <StoryList
+    eyebrow="Watch"
+    heading="Films"
+    intro="Short films of the question asked out loud — at tables, on porches, in the street."
+    stories={videos}
+    showTopics={false}
+    empty="The first films are being made. Check back soon."
+  />
+</Base>

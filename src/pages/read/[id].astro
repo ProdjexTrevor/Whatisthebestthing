@@ -1,0 +1,103 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import CornerSun from '../../components/CornerSun.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { getStories, metaLine, formatDate, type Story } from '../../lib/stories';
+import { topics } from '../../site.config';
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return stories.map((story) => ({ params: { id: story.id }, props: { story, all: stories } }));
+}
+
+const { story, all } = Astro.props as { story: Story; all: Story[] };
+const { Content } = await render(story);
+const d = story.data;
+const related = [
+  ...all.filter((s) => s.id !== story.id && s.data.topic === d.topic),
+  ...all.filter((s) => s.id !== story.id && s.data.topic !== d.topic),
+].slice(0, 2);
+---
+
+<Base title={d.title} description={d.dek} image={d.cover}>
+  <article>
+    <header class="narrow head">
+      <p class="eyebrow">
+        <a href={`/topics/${d.topic}/`} style="color: inherit">{topics[d.topic].label}</a> · {metaLine(story)}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      <p class="byline">By {d.author} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></p>
+    </header>
+
+    <div class="wrap">
+      {d.format === 'video' && d.video ? (
+        <div class="video">
+          <iframe src={d.video} title={d.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      ) : (
+        <CoverArt story={story} ratio="21 / 9" />
+      )}
+    </div>
+
+    <div class="narrow prose body">
+      <Content />
+    </div>
+
+    {d.tryIt && (
+      <aside class="narrow" aria-label="Try it">
+        <div class="practice">
+          <CornerSun />
+          <p class="eyebrow">Try it this week</p>
+          <p class="big">{d.tryIt}</p>
+          <a class="btn btn-light" href="#join" style="align-self: flex-start">Get the weekly question</a>
+        </div>
+      </aside>
+    )}
+
+    <div class="narrow share">
+      <span>Share this with someone you'd gather with</span>
+      <button class="btn" type="button" data-copy-link>Copy link</button>
+      <a class="btn" href={`sms:?&body=${encodeURIComponent(d.title + ' ' + new URL(Astro.url.pathname, Astro.site))}`}>Send by text</a>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section style="border-top: 1px solid var(--line)">
+      <div class="wrap section">
+        <div class="section-head"><h2>Keep reading</h2></div>
+        <div class="card-grid">{related.map((s) => <StoryCard story={s} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        btn.textContent = 'Link copied';
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+      setTimeout(() => (btn.textContent = 'Copy link'), 2000);
+    });
+  });
+</script>
+
+<style>
+  .head { padding-top: 80px; padding-bottom: 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; max-width: 900px; }
+  .head h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.5vw, 88px); line-height: 1; letter-spacing: -0.02em; }
+  .head .dek { margin: 0; max-width: 600px; font-size: 20px; line-height: 1.55; color: var(--muted); }
+  .head .byline { margin: 0; font-size: 14px; color: var(--muted); }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--ink); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .body { padding-top: 64px; padding-bottom: 56px; }
+  aside.narrow { margin-bottom: 56px; }
+  .share { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-bottom: 80px; font-size: 14px; color: var(--muted); }
+  .share span { margin-right: 8px; }
+  .share .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
+</style>

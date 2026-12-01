@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { getStories } from '../lib/stories';
+import { topics } from '../site.config';
+import { questions } from '../data/questions';
+
+const stories = await getStories();
+const latest = [...stories.filter((s) => s.data.featured), ...stories.filter((s) => !s.data.featured)].slice(0, 3);
+
+const icons: Record<string, string> = {
+  connect: '<circle cx="15" cy="22" r="10"/><circle cx="29" cy="22" r="10"/>',
+  relate: '<path d="M6 30c6-12 26-12 32 0"/><path d="M12 30c4-6 16-6 20 0"/>',
+  gather: '<circle cx="22" cy="22" r="6"/><circle cx="8" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="8" cy="32" r="3"/><circle cx="36" cy="32" r="3"/>',
+  'build-up': '<path d="M8 36h28"/><path d="M12 36V26h20v10"/><path d="M16 26V16h12v10"/><path d="M20 16V8h4v8"/>',
+};
+---
+
+<Base>
+  <section class="hero wrap">
+    <svg class="hero-sun" aria-hidden="true" viewBox="0 0 1200 520">
+      <circle cx="600" cy="520" r="430" fill="none" stroke="#E8613C" stroke-opacity="0.10" stroke-width="2"></circle>
+      <circle cx="600" cy="520" r="350" fill="none" stroke="#E8613C" stroke-opacity="0.16" stroke-width="2"></circle>
+      <circle cx="600" cy="520" r="270" fill="none" stroke="#E8613C" stroke-opacity="0.24" stroke-width="2"></circle>
+      <circle cx="600" cy="520" r="190" fill="#F6C453" fill-opacity="0.35"></circle>
+      <circle cx="600" cy="520" r="120" fill="#E8613C" fill-opacity="0.85"></circle>
+    </svg>
+    <div class="hero-copy">
+      <p class="eyebrow">One question. Asked every day.</p>
+      <h1>What is the <em class="accent">best</em> thing that could happen?</h1>
+      <p class="lede">We spend so much of life bracing for the worst. This is a place to practice the opposite — and to see what changes when we connect, gather and build each other up.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="/read/">Start reading</a>
+        <a class="btn" href="/host/">Plan a gathering</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap"><hr class="rule" /></div>
+
+  <section class="wrap section pillars">
+    {Object.entries(topics).map(([id, t]) => (
+      <a class="pillar" href={`/topics/${id}/`}>
+        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1A1A1A" stroke-width="1.5" set:html={icons[id]}></svg>
+        <h2>{t.label}</h2>
+        <p>{t.blurb}</p>
+      </a>
+    ))}
+  </section>
+
+  <section class="ink-band on-ink">
+    <div class="wrap section today">
+      <div class="today-q">
+        <p class="eyebrow">Today's question</p>
+        <p class="q" id="daily-question" data-questions={JSON.stringify(questions)}>{questions[0]}</p>
+      </div>
+      <div class="today-cta">
+        <p>A new question every day — short enough to carry with you.</p>
+        <a class="btn btn-light" href="#join">Get it by email</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Stories &amp; writing</h2>
+      <a href="/read/" style="font-weight: 500">All writing →</a>
+    </div>
+    {latest.length > 0 ? (
+      <div class="card-grid">
+        {latest.map((s) => <StoryCard story={s} />)}
+      </div>
+    ) : (
+      <p style="color: var(--muted)">The first stories are on their way.</p>
+    )}
+  </section>
+
+  <section class="wrap apps">
+    <div class="app-card">
+      <p class="eyebrow">App · Coming soon</p>
+      <h2>Gather</h2>
+      <p>Quickly share the moments worth keeping with the people who were there.</p>
+      <a href="/gather/">Learn more →</a>
+    </div>
+    <div class="app-card" style="background: var(--sand)">
+      <p class="eyebrow">Try it now</p>
+      <h2>Host</h2>
+      <p>Not sure what to throw? Answer two questions and get an idea for your next gathering at home.</p>
+      <a href="/host/">Find your gathering →</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const el = document.getElementById('daily-question');
+  if (el?.dataset.questions) {
+    const list: string[] = JSON.parse(el.dataset.questions);
+    const day = Math.floor(Date.now() / 86400000);
+    el.textContent = list[day % list.length];
+  }
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-top: 72px; }
+  .hero-sun { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 1200px; max-width: 130%; height: auto; pointer-events: none; }
+  .hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding-bottom: 260px; }
+  .hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 1000px; }
+  .lede { margin: 0; max-width: 560px; font-size: 19px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  @media (max-width: 640px) { .hero-copy { padding-bottom: 180px; } }
+
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 48px; }
+  .pillar { display: flex; flex-direction: column; gap: 14px; text-decoration: none; }
+  .pillar h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 34px; }
+  .pillar p { margin: 0; color: var(--muted); }
+  .pillar:hover h2 { color: var(--coral-text); }
+
+  .today { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between; }
+  .today-q { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
+  .today-q .q { margin: 0; font-family: var(--serif); font-style: italic; color: var(--sun); font-size: clamp(34px, 4vw, 54px); line-height: 1.1; }
+  .today-cta { flex: 0 1 320px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .today-cta p { margin: 0; color: #d8d4cb; }
+
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; padding-bottom: 96px; }
+  .app-card { border: 1px solid var(--ink); border-radius: var(--radius); padding: 40px; display: flex; flex-direction: column; gap: 16px; min-height: 320px; }
+  .app-card h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; }
+  .app-card p { margin: 0; font-size: 18px; color: var(--muted); max-width: 420px; }
+  .app-card a { margin-top: auto; font-weight: 500; }
+</style>

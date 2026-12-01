@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import CornerSun from '../components/CornerSun.astro';
+import { moods, sizes, ideas } from '../data/host-ideas';
+
+const first = ideas[moods[0].id][0];
+const data = JSON.stringify({ ideas, tips: Object.fromEntries(sizes.map((s) => [s.id, s.tip])) });
+---
+
+<Base title="Host" description="Answer two quick questions and get an idea for your next gathering at home.">
+  <section class="wrap intro">
+    <p class="eyebrow">Host · an idea for your next gathering</p>
+    <h1>What's the <em class="accent">best</em> night you could host this week?</h1>
+    <p class="lede">Answer two quick questions. We'll suggest the gathering, what to serve and the first text to send.</p>
+  </section>
+
+  <section class="wrap picker" id="host-picker" data-host={data}>
+    <div class="questions">
+      <fieldset>
+        <legend>1. What's the mood?</legend>
+        <div class="chips">
+          {moods.map((m, i) => (
+            <button class="btn" type="button" data-mood={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.label}</button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. How many people?</legend>
+        <div class="chips">
+          {sizes.map((s, i) => (
+            <button class="btn" type="button" data-size={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="practice result" aria-live="polite">
+      <CornerSun />
+      <p class="eyebrow">Try this</p>
+      <h2 data-out="title">{first.title}</h2>
+      <p class="what" data-out="what">{first.what}</p>
+      <div class="details">
+        <div><p class="eyebrow">Serve</p><p data-out="serve">{first.serve}</p></div>
+        <div><p class="eyebrow">For your group</p><p data-out="tip">{sizes[0].tip}</p></div>
+      </div>
+      <div class="bubble">
+        <p class="label">The first text</p>
+        <p data-out="text">{first.text}</p>
+      </div>
+      <div class="buttons">
+        <button class="btn btn-light" type="button" data-copy>Copy the text</button>
+        <button class="btn btn-ghost-light" type="button" data-next>Another idea</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top: 1px solid var(--line)">
+    <div class="wrap closing">
+      <p>Host it, then share it on <em>Gather</em>.</p>
+      <a href="/gather/" style="font-weight: 500">About Gather →</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Idea = { title: string; what: string; serve: string; text: string };
+  const root = document.getElementById('host-picker')!;
+  const { ideas, tips } = JSON.parse(root.dataset.host!) as { ideas: Record<string, Idea[]>; tips: Record<string, string> };
+  let mood = 'cozy';
+  let size = 'small';
+  let n = 0;
+  const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+
+  function show() {
+    const list = ideas[mood];
+    const idea = list[n % list.length];
+    out('title').textContent = idea.title;
+    out('what').textContent = idea.what;
+    out('serve').textContent = idea.serve;
+    out('text').textContent = idea.text;
+    out('tip').textContent = tips[size];
+  }
+  function press(attr: string, value: string) {
+    root.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)));
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('[data-mood]').forEach((b) =>
+    b.addEventListener('click', () => { mood = b.dataset.mood!; n = 0; press('data-mood', mood); show(); }),
+  );
+  root.querySelectorAll<HTMLButtonElement>('[data-size]').forEach((b) =>
+    b.addEventListener('click', () => { size = b.dataset.size!; press('data-size', size); show(); }),
+  );
+  root.querySelector('[data-next]')!.addEventListener('click', () => { n += 1; show(); });
+  const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(out('text').textContent ?? '');
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Copy failed';
+    }
+    setTimeout(() => (copy.textContent = 'Copy the text'), 2000);
+  });
+</script>
+
+<style>
+  .intro { padding-top: 72px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; }
+  .intro h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.5vw, 92px); line-height: 1; letter-spacing: -0.02em; max-width: 960px; }
+  .lede { margin: 0; max-width: 560px; font-size: 19px; color: var(--muted); }
+  .picker { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; padding-top: 24px; padding-bottom: 96px; }
+  .questions { flex: 1 1 360px; display: flex; flex-direction: column; gap: 40px; }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 16px; font-family: var(--serif); font-size: 30px; }
+  .questions .btn { font-weight: 400; }
+  .questions .btn[aria-pressed='true'] { font-weight: 500; }
+  .result { flex: 1 1 520px; padding: 44px; gap: 22px; }
+  .result h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.5vw, 60px); line-height: 1; }
+  .result .what { font-size: 18px; color: #e4e0d7; max-width: 520px; }
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; border-top: 1px solid #3a3a3a; padding-top: 22px; }
+  .details > div { display: flex; flex-direction: column; gap: 6px; }
+  .bubble { background: var(--paper); color: var(--ink); border-radius: 18px 18px 18px 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; max-width: 460px; }
+  .bubble .label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .closing { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+  .closing p { margin: 0; font-family: var(--serif); font-size: 32px; }
+</style>

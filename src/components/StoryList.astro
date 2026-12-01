@@ -1,0 +1,45 @@
+---
+// The shared layout for /read/, /watch/ and /topics/<topic>/.
+import StoryCard from './StoryCard.astro';
+import { topics } from '../site.config';
+import type { Story } from '../lib/stories';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  stories: Story[];
+  activeTopic?: string;
+  showTopics?: boolean;
+  empty?: string;
+}
+const { eyebrow, heading, intro, stories, activeTopic, showTopics = true, empty = 'Nothing here yet — the first pieces are on their way.' } = Astro.props;
+---
+
+<section class="wrap list-head">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>{heading}</h1>
+  <p class="intro">{intro}</p>
+  {showTopics && (
+    <nav class="chips" aria-label="Topics">
+      <a class="chip" href="/read/" aria-current={!activeTopic ? 'page' : undefined}>Everything</a>
+      {Object.entries(topics).map(([id, t]) => (
+        <a class="chip" href={`/topics/${id}/`} aria-current={activeTopic === id ? 'page' : undefined}>{t.label}</a>
+      ))}
+    </nav>
+  )}
+</section>
+<section class="wrap" style="padding-bottom: 96px">
+  {stories.length > 0 ? (
+    <div class="card-grid">{stories.map((s) => <StoryCard story={s} showDek />)}</div>
+  ) : (
+    <p style="color: var(--muted)">{empty}</p>
+  )}
+</section>
+
+<style>
+  .list-head { padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 18px; }
+  .list-head h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 7vw, 96px); line-height: 1; letter-spacing: -0.02em; }
+  .intro { margin: 0; max-width: 600px; font-size: 19px; color: var(--muted); }
+  .chips { margin-top: 12px; }
+</style>

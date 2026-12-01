@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import CornerSun from '../components/CornerSun.astro';
+---
+
+<Base title="Gather" description="Gather is an app for quickly sharing moments with the people who were there.">
+  <section class="wrap hero">
+    <div class="copy">
+      <p class="eyebrow">App · Coming soon</p>
+      <h1>Gather</h1>
+      <p class="lede">A simple way to share the moments worth keeping — with the people who were there. Snap it, say what the best part was, and it lands with your circle.</p>
+      <a class="btn btn-solid" href="#join">Hear when it launches</a>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <p class="app-name">Gather</p>
+        <div class="practice mini">
+          <CornerSun />
+          <p class="eyebrow">Today's question</p>
+          <p class="big">What's the <em class="sun-text">best</em> thing that could happen today?</p>
+        </div>
+        <div class="moment">
+          <div class="photo"><span class="t"></span><span class="a"></span><span class="b"></span></div>
+          <p><strong>Friday dinner on the porch</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section steps">
+    <div><p class="num">1</p><h2>Share a moment</h2><p>Add a few photos and tag who was there. It takes seconds.</p></div>
+    <div><p class="num">2</p><h2>Say the best part</h2><p>Every moment asks one thing: what was the best part? That's what gets remembered.</p></div>
+    <div><p class="num">3</p><h2>Do it again</h2><p>Friends can mark a night as one to repeat — and start planning the next one.</p></div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .copy h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(72px, 10vw, 140px); line-height: 0.9; letter-spacing: -0.02em; }
+  .lede { margin: 0; max-width: 520px; font-size: 19px; color: var(--muted); }
+  .phone { flex: 0 0 auto; margin: 0 auto; width: 300px; border: 1px solid var(--ink); border-radius: 40px; padding: 12px; background: #fff; }
+  .screen { background: var(--paper); border-radius: 30px; padding: 28px 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .app-name { margin: 0; font-family: var(--serif); font-size: 30px; }
+  .mini { padding: 18px; }
+  .mini .big { font-size: 22px; max-width: 200px; }
+  .mini :global(svg) { width: 150px; height: 75px; }
+  .moment { background: #fff; border: 1px solid var(--soft-line); border-radius: 18px; overflow: hidden; }
+  .moment p { margin: 0; padding: 12px 14px; font-size: 14px; }
+  .photo { position: relative; height: 140px; background: var(--sand); }
+  .photo span { position: absolute; border-radius: 50%; }
+  .photo .t { left: 12%; right: 12%; bottom: 16%; height: 24%; border-radius: 8px; background: var(--forest); }
+  .photo .a { left: 26%; top: 22%; width: 40px; height: 40px; background: var(--coral); }
+  .photo .b { right: 28%; top: 28%; width: 34px; height: 34px; background: var(--sun); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px; border-top: 1px solid var(--line); }
+  .steps h2 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: 34px; }
+  .steps p { margin: 0; color: var(--muted); }
+  .steps .num { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--coral); margin-bottom: 12px; }
+</style>
