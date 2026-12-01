@@ -90,7 +90,7 @@ The file name becomes the URL. Make it short and readable, usually close to the 
 
 ## Launch checklist
 
-- [ ] Set your real domain in `astro.config.mjs` (`site:`)
+- [x] Set your real domain in `astro.config.mjs` (`site:`) — www.imaginethebest.com
 - [ ] Add the site to **Google Search Console** and submit `/sitemap-index.xml`
 - [ ] Add it to **Bing Webmaster Tools** (can import from Search Console)
 - [ ] Check a post with Google's **Rich Results Test**
