@@ -7,6 +7,8 @@ description: 'A free 30-day challenge for a better mindset: one prompt a day to 
 date: 2026-12-01
 topic: connect
 format: activity
+cover: /images/covers/30-day-best-thing-challenge.png
+coverAlt: Line drawing of a monthly calendar with the first days checked off and today circled in coral
 tryIt: Start with Day 1 today. Don't wait for the first of the month.
 draft: true
 ---

@@ -7,6 +7,8 @@ description: What is the best thing that could happen? Why this one question, as
 date: 2026-12-01
 topic: connect
 format: essay
+cover: /images/covers/what-is-the-best-thing-that-could-happen.png
+coverAlt: Line drawing of a large question mark whose dot is a small coral sun rising on the horizon
 tryIt: Before your next conversation today, ask yourself what the best thing that could happen is — and then walk in looking for it.
 featured: true
 draft: true

@@ -7,6 +7,8 @@ description: 'How to make friends in a new city: a hopeful, practical approach f
 date: 2026-12-01
 topic: connect
 format: essay
+cover: /images/covers/how-to-make-friends-in-a-new-city.png
+coverAlt: Line drawing of a city skyline with an open door in the middle spilling warm light
 tryIt: This week, say yes to one invitation in your new place — or make one yourself.
 draft: true
 ---

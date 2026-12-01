@@ -7,6 +7,8 @@ description: 'How to listen without trying to fix someone''s problem: why it hel
 date: 2026-12-01
 topic: relate
 format: essay
+cover: /images/covers/how-to-listen-without-fixing.png
+coverAlt: Line drawing of two teacups side by side whose steam rises and meets at a small coral sun
 tryIt: The next time someone shares a problem, ask "Do you want ideas, or do you want me to just listen?" — and do what they say.
 draft: true
 ---

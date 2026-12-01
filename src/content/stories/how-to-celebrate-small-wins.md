@@ -7,6 +7,8 @@ description: How to celebrate small wins with family, friends and coworkers — 
 date: 2026-12-01
 topic: build-up
 format: essay
+cover: /images/covers/how-to-celebrate-small-wins.png
+coverAlt: Line drawing of a cupcake with a single lit candle surrounded by confetti
 tryIt: The next time someone shares a bit of good news, stop what you're doing and ask them to tell you more.
 draft: true
 ---

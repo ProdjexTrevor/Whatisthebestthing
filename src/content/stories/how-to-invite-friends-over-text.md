@@ -7,6 +7,8 @@ description: 'How to invite friends over by text so they actually come: what to 
 date: 2026-12-01
 topic: gather
 format: activity
+cover: /images/covers/how-to-invite-friends-over-text.png
+coverAlt: Line drawing of a phone showing a text conversation with coral and yellow message bubbles and a small sun
 tryIt: Choose one example below, change the details, and send it to one person before you talk yourself out of it.
 draft: true
 ---

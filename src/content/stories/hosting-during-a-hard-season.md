@@ -7,6 +7,8 @@ description: How to gather people when you're going through a hard time — simp
 date: 2026-12-01
 topic: gather
 format: essay
+cover: /images/covers/hosting-during-a-hard-season.png
+coverAlt: Line drawing of a rainy window with a single candle glowing warmly on the windowsill
 tryIt: Text one person you trust and say, honestly, "It's been a hard season. Would you come sit with me this week?"
 draft: true
 ---

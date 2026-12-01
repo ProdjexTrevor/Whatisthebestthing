@@ -7,6 +7,8 @@ description: 10 easy dinner party ideas for busy people — one pot, simple menu
 date: 2026-12-01
 topic: gather
 format: activity
+cover: /images/covers/easy-dinner-party-ideas.png
+coverAlt: Line drawing of a big soup pot with a ladle and three curls of steam rising
 tryIt: Pick one idea from this list, choose a night in the next two weeks, and invite two people today.
 draft: true
 ---

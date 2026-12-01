@@ -7,6 +7,8 @@ description: 'Simple porch party ideas for meeting neighbors: what to serve, how
 date: 2026-12-01
 topic: gather
 format: activity
+cover: /images/covers/porch-party-ideas.png
+coverAlt: Line drawing of a front porch with string lights, two chairs and a jar of lemonade on a small table
 tryIt: Pick a night in the next two weeks and put a note in three neighbors' mailboxes inviting them to your porch.
 draft: true
 ---

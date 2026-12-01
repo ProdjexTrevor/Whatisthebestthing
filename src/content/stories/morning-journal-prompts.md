@@ -7,6 +7,8 @@ description: 31 morning journal prompts built on one question — what is the be
 date: 2026-12-01
 topic: connect
 format: activity
+cover: /images/covers/morning-journal-prompts.png
+coverAlt: Line drawing of an open notebook and pencil in front of a coral sun rising
 tryIt: Tomorrow morning, before you open your phone, answer one prompt from this list in a single sentence.
 draft: true
 ---

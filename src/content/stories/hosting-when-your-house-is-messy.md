@@ -7,6 +7,8 @@ description: Hosting when your house is messy is better than not hosting at all.
 date: 2026-12-01
 topic: gather
 format: essay
+cover: /images/covers/hosting-when-your-house-is-messy.png
+coverAlt: Line drawing of an overflowing laundry basket next to an open front door with a coral welcome mat
 tryIt: Invite one person over this week before you clean anything. Then do the 20-minute reset an hour before they arrive.
 draft: true
 ---

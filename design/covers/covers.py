@@ -1,0 +1,324 @@
+"""Line-art cover illustrations for What is the Best posts (Horizon style).
+Canvas 1600x900. Keep subjects inside x 250-1350, y 170-740 so both the 4:3 card crop
+and the 21:9 story crop show them."""
+import math, json, sys, os
+
+INK = '#1A1A1A'; CORAL = '#E8613C'; SUN = '#F6C453'; FOREST = '#2F5D50'; PAPER = '#FBFAF7'
+BG = {'sand': '#F2E7D8', 'sage': '#DDE6E1', 'butter': '#F6E3B4', 'clay': '#E9D7BF'}
+
+def rays(cx, cy, r1, r2, n=8, start=0, color=INK, w=6, only_top=False):
+    out = []
+    for i in range(n):
+        a = math.radians(start + i * 360 / n)
+        if only_top and math.sin(a) > 0.05:
+            continue
+        out.append(f'<line x1="{cx+r1*math.cos(a):.1f}" y1="{cy+r1*math.sin(a):.1f}" x2="{cx+r2*math.cos(a):.1f}" y2="{cy+r2*math.sin(a):.1f}" stroke="{color}" stroke-width="{w}" stroke-linecap="round"/>')
+    return ''.join(out)
+
+def sun(cx, cy, r, ray=True):
+    s = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{CORAL}"/>'
+    if ray:
+        s += rays(cx, cy, r + 18, r + 42, 8, 22.5)
+    return s
+
+def arcs(cx, cy, radii, color=CORAL, op=(0.18, 0.28, 0.4)):
+    return ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-opacity="{o}" stroke-width="4"/>' for r, o in zip(radii, op))
+
+def horizon(y=700, x1=120, x2=1480):
+    return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
+
+def Lw(w): return f'fill="none" stroke="{INK}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'
+L = Lw(7)
+
+ART = {}
+
+# 1 Manifesto — question mark with a sun for its dot, rising on the horizon
+ART['what-is-the-best-thing-that-could-happen'] = ('sand', f'''
+{arcs(800, 700, (420, 330, 240))}
+<circle cx="800" cy="700" r="150" fill="{SUN}" fill-opacity="0.55"/>
+{horizon()}
+<path d="M690 330 a112 112 0 1 1 168 96 c-38 22-58 46-58 88 v34" {Lw(16)}/>
+<circle cx="800" cy="626" r="30" fill="{CORAL}"/>
+{rays(800, 626, 48, 74, 6, 210, only_top=True)}
+''', 'Line drawing of a large question mark whose dot is a small coral sun rising on the horizon')
+
+# 2 How to ask — morning coffee with steam and a small sun
+ART['how-to-be-more-hopeful-every-day'] = ('butter', f'''
+{sun(800, 250, 42)}
+<path d="M745 440 c-34-40 34-62 0-104" {L}/>
+<path d="M845 440 c-34-40 34-62 0-104" {L}/>
+<path d="M640 480 h320 v110 a110 110 0 0 1 -110 110 h-100 a110 110 0 0 1 -110 -110 z" {L}/>
+<path d="M960 515 h34 a48 48 0 0 1 0 96 h-44" {L}/>
+<path d="M560 735 h480" {L}/>
+''', 'Line drawing of a steaming cup of coffee with a small coral sun rising above it')
+
+# 3 Hard conversation — two chairs facing, sun between
+ART['how-to-prepare-for-a-difficult-conversation'] = ('sand', f'''
+<circle cx="800" cy="380" r="95" fill="none" stroke="{SUN}" stroke-width="8"/>
+<circle cx="800" cy="380" r="56" fill="{CORAL}"/>
+<path d="M420 560 h160 M430 560 V365 M432 560 V710 M570 560 V710" {L}/>
+<path d="M1020 560 h160 M1170 560 V365 M1030 560 V710 M1168 560 V710" {L}/>
+<path d="M715 610 h170 M800 610 V710" {L}/>
+<path d="M755 610 v-34 h34 v34" {Lw(5)}/>
+{horizon(712, 300, 1300)}
+''', 'Line drawing of two chairs facing each other across a small table, with a sun between them')
+
+# 4 New city — skyline and an open door spilling light
+ART['how-to-make-friends-in-a-new-city'] = ('sand', f'''
+<path d="M250 700 V570 h90 V480 h80 V610 h70 V440 h100 V700" {L}/>
+<path d="M1350 700 V560 h-90 V470 h-80 V600 h-70 V430 h-100 V700" {L}/>
+<path d="M700 700 L900 700 L1010 760 L590 760 z" fill="{SUN}" fill-opacity="0.75"/>
+<rect x="700" y="370" width="200" height="330" fill="{SUN}"/>
+<rect x="700" y="370" width="200" height="330" {L}/>
+<path d="M700 370 L630 405 V735 L700 700" fill="{PAPER}"/><path d="M700 370 L630 405 V735 L700 700" {L}/>
+<circle cx="648" cy="560" r="8" fill="{INK}"/>
+{sun(800, 250, 36)}
+{horizon(700, 120, 1480)}
+''', 'Line drawing of a city skyline with an open door in the middle spilling warm light')
+
+# 5 30-day challenge — calendar with checks
+cal = []
+for i in range(28):
+    cx = 575 + (i % 7) * 75; cy = 400 + (i // 7) * 72
+    if i < 11:
+        cal.append(f'<path d="M{cx-14} {cy} l10 11 l20 -22" {Lw(6)}/>')
+    elif i == 11:
+        cal.append(f'<circle cx="{cx}" cy="{cy}" r="20" fill="{CORAL}"/>')
+    else:
+        cal.append(f'<circle cx="{cx}" cy="{cy}" r="16" fill="none" stroke="{INK}" stroke-width="4" stroke-opacity="0.45"/>')
+ART['30-day-best-thing-challenge'] = ('butter', f'''
+<rect x="520" y="270" width="560" height="430" rx="22" fill="{PAPER}"/>
+<rect x="520" y="270" width="560" height="430" rx="22" {L}/>
+<path d="M520 345 H1080" {L}/>
+<path d="M620 245 v55 M980 245 v55" {L}/>
+{''.join(cal)}
+{sun(1170, 250, 34)}
+''', 'Line drawing of a monthly calendar with the first days checked off and today circled in coral')
+
+# 6 Morning prompts — open notebook, pencil, rising sun
+ART['morning-journal-prompts'] = ('sand', f'''
+{arcs(800, 430, (300, 230, 160))}
+<circle cx="800" cy="430" r="95" fill="{CORAL}"/>
+<path d="M800 440 C720 400 600 400 500 430 V700 C600 670 720 670 800 710 z" fill="{PAPER}"/>
+<path d="M800 440 C880 400 1000 400 1100 430 V700 C1000 670 880 670 800 710 z" fill="{PAPER}"/>
+<path d="M800 440 C720 400 600 400 500 430 V700 C600 670 720 670 800 710 z" {L}/>
+<path d="M800 440 C880 400 1000 400 1100 430 V700 C1000 670 880 670 800 710 z" {L}/>
+<path d="M560 500 h170 M560 550 h170 M560 600 h120 M870 500 h170 M870 550 h110" {Lw(5)} stroke-opacity="0.55"/>
+<path d="M960 640 L1150 450 l26 26 L986 666 z M960 640 l-12 38 l38 -12" {L}/>
+{horizon(735, 300, 1300)}
+''', 'Line drawing of an open notebook and pencil in front of a coral sun rising')
+
+# 7 Difficult people — cactus in bloom
+ART['seeing-the-best-in-difficult-people'] = ('sage', f'''
+<path d="M760 590 V370 a40 40 0 0 1 80 0 V590" {L}/>
+<path d="M760 480 h-36 a32 32 0 0 1 -32 -32 V400" {L}/>
+<path d="M840 510 h36 a32 32 0 0 0 32 -32 V440" {L}/>
+<path d="M785 420 l-14 -8 M815 460 l14 -8 M785 520 l-14 -8 M815 560 l14 -8 M706 425 l-14 4 M894 465 l14 4" {Lw(4)}/>
+<circle cx="800" cy="318" r="22" fill="{SUN}"/>
+{''.join(f'<circle cx="{800+30*math.cos(math.radians(a)):.1f}" cy="{318+30*math.sin(math.radians(a)):.1f}" r="16" fill="{CORAL}"/>' for a in range(0, 360, 60))}
+<circle cx="800" cy="318" r="14" fill="{SUN}"/>
+<path d="M690 590 h220 v28 h-220 z" fill="{PAPER}"/>
+<path d="M690 590 h220 v28 h-220 z" {L}/>
+<path d="M705 618 L730 725 H870 L895 618" {L}/>
+{horizon(727, 400, 1200)}
+''', 'Line drawing of a spiky cactus in a pot with a coral flower blooming on top')
+
+# 8 Dinner questions — plate, fork, knife, speech bubble
+ART['dinner-table-questions'] = ('sage', f'''
+<circle cx="760" cy="520" r="160" fill="{PAPER}"/>
+<circle cx="760" cy="520" r="160" {L}/>
+<circle cx="760" cy="520" r="108" {Lw(4)} stroke-opacity="0.5"/>
+<path d="M545 400 V650 M520 400 v70 a25 25 0 0 0 50 0 v-70 M545 400 v70" {L}/>
+<path d="M975 650 V400 c40 30 40 110 0 140" {L}/>
+<path d="M900 230 h250 a40 40 0 0 1 40 40 v70 a40 40 0 0 1 -40 40 h-150 l-50 40 v-40 h-50 a40 40 0 0 1 -40 -40 v-70 a40 40 0 0 1 40 -40 z" fill="{SUN}"/>
+<path d="M900 230 h250 a40 40 0 0 1 40 40 v70 a40 40 0 0 1 -40 40 h-150 l-50 40 v-40 h-50 a40 40 0 0 1 -40 -40 v-70 a40 40 0 0 1 40 -40 z" {L}/>
+<path d="M995 280 a30 30 0 1 1 46 26 c-10 6-16 12-16 24" {L}/>
+<circle cx="1025" cy="352" r="7" fill="{INK}"/>
+''', 'Line drawing of a dinner plate with a fork and knife and a yellow speech bubble holding a question mark')
+
+# 9 Listening — two teacups, steam rising together
+def cup(x):
+    return (f'<path d="M{x} 540 h220 v70 a90 90 0 0 1 -90 90 h-40 a90 90 0 0 1 -90 -90 z" fill="{PAPER}"/>'
+            f'<path d="M{x} 540 h220 v70 a90 90 0 0 1 -90 90 h-40 a90 90 0 0 1 -90 -90 z" {L}/>'
+            f'<path d="M{x+220} 565 h26 a36 36 0 0 1 0 72 h-34" {L}/>'
+            f'<path d="M{x-40} 725 h300" {L}/>')
+ART['how-to-listen-without-fixing'] = ('sage', f'''
+{cup(520)}{cup(860)}
+<path d="M630 520 c-30-50 40-70 20-120 c-14-36 40-60 150-110" {L}/>
+<path d="M970 520 c30-50 -40-70 -20-120 c14-36 -40-60 -150-110" {L}/>
+<circle cx="800" cy="260" r="40" fill="{CORAL}"/>
+''', 'Line drawing of two teacups side by side whose steam rises and meets at a small coral sun')
+
+# 10 Family table — long table, chairs, pie, hanging lamp
+chairs = ''.join(f'<path d="M{x} 560 V450 a45 45 0 0 1 90 0 V560" {L}/>' for x in (420, 560, 1000, 1140))
+ART['talking-with-family-you-disagree-with'] = ('sage', f'''
+<path d="M800 150 V250" {L}/>
+<path d="M730 310 L760 250 H840 L870 310 z" fill="{PAPER}"/>
+<path d="M730 310 L760 250 H840 L870 310 z" {L}/>
+<path d="M650 320 Q800 440 950 320" fill="{SUN}" fill-opacity="0.5"/>
+{chairs}
+<path d="M700 545 a100 34 0 0 1 200 0 z" fill="{CORAL}"/>
+<path d="M700 545 a100 34 0 0 1 200 0 z" {L}/>
+<path d="M735 528 l40 17 M780 515 l50 30 M830 515 l40 25" {Lw(4)}/>
+<path d="M360 560 H1240 M400 560 V710 M1200 560 V710" {L}/>
+''', 'Line drawing of a long family table with chairs, a pie in the middle and a warm hanging lamp above')
+
+# 11 Messy house — open door, welcome mat, laundry basket
+ART['hosting-when-your-house-is-messy'] = ('butter', f'''
+<rect x="860" y="300" width="230" height="400" fill="{SUN}"/>
+<rect x="860" y="300" width="230" height="400" {L}/>
+<path d="M860 300 L800 330 V725 L860 700" fill="{PAPER}"/>
+<path d="M860 300 L800 330 V725 L860 700" {L}/>
+<circle cx="818" cy="520" r="8" fill="{INK}"/>
+<rect x="845" y="708" width="270" height="26" rx="6" fill="{CORAL}"/>
+<path d="M440 540 L660 540 L638 705 L462 705 z" fill="{PAPER}"/>
+<path d="M440 540 L660 540 L638 705 L462 705 z" {L}/>
+<path d="M470 590 h160 M480 645 h140 M520 545 v155 M580 545 v155" {Lw(4)} stroke-opacity="0.5"/>
+<path d="M470 540 c10-50 60-60 80-20 c20-50 80-40 90 0" {L}/>
+<path d="M690 700 c10-30 40-30 46 -4 c4 18 30 22 40 6" {Lw(6)}/>
+{horizon(735, 300, 1300)}
+''', 'Line drawing of an overflowing laundry basket next to an open front door with a coral welcome mat')
+
+# 12 One pot — soup pot, steam, ladle
+ART['easy-dinner-party-ideas'] = ('butter', f'''
+<path d="M720 410 c-30-40 30-60 0-100 M800 400 c-30-40 30-60 0-100 M880 410 c-30-40 30-60 0-100" {L}/>
+<path d="M905 505 L1030 300" {L}/>
+<circle cx="1030" cy="296" r="10" fill="{INK}"/>
+<ellipse cx="800" cy="505" rx="205" ry="24" fill="{CORAL}"/>
+<path d="M595 505 h410 v135 a60 60 0 0 1 -60 60 h-290 a60 60 0 0 1 -60 -60 z" fill="{PAPER}"/>
+<path d="M595 505 h410 v135 a60 60 0 0 1 -60 60 h-290 a60 60 0 0 1 -60 -60 z" {L}/>
+<path d="M575 505 h450" {L}/>
+<path d="M595 545 h-40 M1005 545 h40" {Lw(10)}/>
+<path d="M640 735 h320 M680 760 h240" {L}/>
+''', 'Line drawing of a big soup pot with a ladle and three curls of steam rising')
+
+# 13 First text — phone with message bubbles
+ART['how-to-invite-friends-over-text'] = ('butter', f'''
+<rect x="680" y="210" width="240" height="480" rx="38" fill="{PAPER}"/>
+<rect x="680" y="210" width="240" height="480" rx="38" {L}/>
+<path d="M770 240 h60" {Lw(5)}/>
+<rect x="705" y="300" width="150" height="52" rx="22" {Lw(5)}/>
+<rect x="745" y="380" width="150" height="52" rx="22" fill="{CORAL}"/>
+<rect x="705" y="460" width="110" height="52" rx="22" fill="{SUN}"/>
+<rect x="705" y="460" width="110" height="52" rx="22" {Lw(5)}/>
+<path d="M770 650 h60" {Lw(5)}/>
+{sun(1190, 250, 40)}
+<path d="M640 330 q-22 30 0 60 M612 310 q-36 50 0 100 M960 330 q22 30 0 60 M988 310 q36 50 0 100" {Lw(5)}/>
+''', 'Line drawing of a phone showing a text conversation with coral and yellow message bubbles and a small sun')
+
+# 14 Hard season — window with rain, candle glowing on the sill
+rain = ''.join(f'<path d="M{x} {y} l-22 46" {Lw(4)} stroke-opacity="0.5"/>' for x, y in [(330,260),(420,330),(360,430),(470,480),(300,540),(1130,250),(1230,320),(1170,420),(1280,470),(1110,540),(520,250),(1060,350)])
+ART['hosting-during-a-hard-season'] = ('sage', f'''
+{rain}
+<rect x="600" y="230" width="400" height="390" fill="{PAPER}"/>
+<rect x="600" y="230" width="400" height="390" {L}/>
+<path d="M800 230 V620 M600 425 H1000" {Lw(5)}/>
+<circle cx="800" cy="500" r="92" fill="{SUN}" fill-opacity="0.6"/>
+<rect x="780" y="520" width="40" height="100" fill="{PAPER}"/>
+<rect x="780" y="520" width="40" height="100" {L}/>
+<path d="M800 470 c18 18 18 38 0 48 c-18 -10 -18 -30 0 -48 z" fill="{CORAL}"/>
+<path d="M560 620 H1040" {Lw(9)}/>
+''', 'Line drawing of a rainy window with a single candle glowing warmly on the windowsill')
+
+# 15 Porch night — porch, string lights, two chairs
+bulbs = ''.join(f'<circle cx="{x}" cy="{y}" r="11" fill="{SUN}" stroke="{INK}" stroke-width="3"/>' for x, y in [(450,363),(520,375),(590,372),(660,358),(940,358),(1010,372),(1080,375),(1150,363)])
+ART['porch-party-ideas'] = ('sand', f'''
+<path d="M330 300 H1270" {Lw(9)}/>
+<path d="M390 300 V640 M1210 300 V640" {L}/>
+<path d="M390 330 Q595 410 800 330 Q1005 410 1210 330" {Lw(4)}/>
+{bulbs}
+<path d="M300 640 H1300 M360 675 H1240 M420 710 H1180" {L}/>
+<path d="M560 640 V540 a40 40 0 0 1 80 0 V640 M545 590 h110" {L}/>
+<path d="M960 640 V540 a40 40 0 0 1 80 0 V640 M945 590 h110" {L}/>
+<path d="M760 640 v-70 h80 v70 M740 570 h120" {L}/>
+<rect x="780" y="520" width="40" height="50" rx="8" fill="{CORAL}"/>
+''', 'Line drawing of a front porch with string lights, two chairs and a jar of lemonade on a small table')
+
+# 16 Say it out loud — speech bubble holding a sun
+ART['how-to-encourage-someone'] = ('clay', f'''
+<path d="M560 240 h480 a70 70 0 0 1 70 70 v220 a70 70 0 0 1 -70 70 h-300 l-110 90 v-90 h-70 a70 70 0 0 1 -70 -70 v-220 a70 70 0 0 1 70 -70 z" fill="{PAPER}"/>
+<path d="M560 240 h480 a70 70 0 0 1 70 70 v220 a70 70 0 0 1 -70 70 h-300 l-110 90 v-90 h-70 a70 70 0 0 1 -70 -70 v-220 a70 70 0 0 1 70 -70 z" {L}/>
+<circle cx="800" cy="420" r="78" fill="{CORAL}"/>
+{rays(800, 420, 100, 135, 12, 0)}
+''', 'Line drawing of a large speech bubble with a bright coral sun inside it')
+
+# 17 Small wins — cupcake with one candle and confetti
+conf = ''.join(f'<rect x="{x}" y="{y}" width="34" height="14" rx="4" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, c, r in [(480,300,CORAL,20),(560,220,SUN,-30),(1040,240,CORAL,40),(1120,330,FOREST,-15),(470,470,FOREST,60),(1130,480,SUN,10),(640,190,FOREST,-50),(980,180,SUN,25)])
+ART['how-to-celebrate-small-wins'] = ('clay', f'''
+{conf}
+<rect x="788" y="300" width="24" height="90" rx="6" fill="{PAPER}"/>
+<rect x="788" y="300" width="24" height="90" rx="6" {Lw(5)}/>
+<path d="M800 240 c18 18 18 40 0 50 c-18 -10 -18 -32 0 -50 z" fill="{CORAL}"/>
+<path d="M650 560 c-40 0 -50-60 0-70 c0-60 70-80 100-50 c30-40 110-30 110 30 c50 0 60 70 10 90 z" fill="{PAPER}"/>
+<path d="M650 560 c-40 0 -50-60 0-70 c0-60 70-80 100-50 c30-40 110-30 110 30 c50 0 60 70 10 90 z" {L}/>
+<path d="M650 560 h270 L890 710 H680 z" fill="{SUN}"/>
+<path d="M650 560 h270 L890 710 H680 z" {L}/>
+<path d="M715 565 l10 140 M785 565 v145 M855 565 l-10 140" {Lw(4)}/>
+{horizon(712, 400, 1200)}
+''', 'Line drawing of a cupcake with a single lit candle surrounded by confetti')
+
+# 18 Thank-you note — envelope, sun stamp, pen
+ART['how-to-write-a-thank-you-note'] = ('clay', f'''
+<rect x="540" y="320" width="520" height="320" rx="10" fill="{PAPER}"/>
+<rect x="540" y="320" width="520" height="320" rx="10" {L}/>
+<path d="M540 330 L800 500 L1060 330" {L}/>
+<rect x="955" y="345" width="75" height="88" fill="{SUN}"/>
+<rect x="955" y="345" width="75" height="88" {Lw(5)} stroke-dasharray="8 6"/>
+<circle cx="992" cy="389" r="20" fill="{CORAL}"/>
+<path d="M590 590 h150 M590 615 h100" {Lw(5)} stroke-opacity="0.5"/>
+<path d="M1020 720 L1250 520 l22 24 L1042 744 z M1020 720 l-18 36 l40 -12" {L}/>
+''', 'Line drawing of an envelope with a sun stamp and a pen resting beside it')
+
+# 19 Best thing jar — mason jar of folded notes
+slips = ''.join(f'<rect x="{x}" y="{y}" width="60" height="34" rx="4" fill="{c}" stroke="{INK}" stroke-width="4" transform="rotate({r} {x+30} {y+17})"/>' for x, y, c, r in [(720,620,PAPER,8),(800,615,SUN,-10),(745,580,CORAL,15),(820,570,PAPER,-5),(735,535,SUN,-20),(810,525,CORAL,6),(770,490,PAPER,12)])
+ART['family-best-thing-jar'] = ('clay', f'''
+{rays(1010, 270, 0, 28, 4, 45)}{rays(600, 330, 0, 22, 4, 0)}{rays(1060, 420, 0, 18, 4, 0)}
+<path d="M690 330 V640 a60 60 0 0 0 60 60 h100 a60 60 0 0 0 60 -60 V330" fill="{PAPER}" fill-opacity="0.6"/>
+{slips}
+<path d="M690 330 V640 a60 60 0 0 0 60 60 h100 a60 60 0 0 0 60 -60 V330" {L}/>
+<rect x="680" y="270" width="240" height="60" rx="10" fill="{CORAL}"/>
+<rect x="680" y="270" width="240" height="60" rx="10" {L}/>
+<path d="M735 390 v120" {Lw(5)} stroke-opacity="0.4"/>
+{horizon(702, 450, 1150)}
+''', 'Line drawing of a glass jar full of folded paper notes with a coral lid and little sparkles')
+
+# 20 Kids before the game — ball, goal, sun
+ART['how-to-encourage-kids-before-a-game'] = ('clay', f'''
+{sun(1150, 280, 46)}
+<path d="M360 690 V400 H660 V690" {L}/>
+<path d="M410 400 V690 M460 400 V690 M510 400 V690 M560 400 V690 M610 400 V690 M360 460 H660 M360 520 H660 M360 580 H660 M360 640 H660" {Lw(3)} stroke-opacity="0.35"/>
+<circle cx="880" cy="580" r="110" fill="{PAPER}"/>
+<circle cx="880" cy="580" r="110" {L}/>
+<path d="M880 545 l34 25 l-13 40 h-42 l-13 -40 z" fill="{INK}"/>
+<path d="M880 545 V478 M914 570 l62 -20 M901 610 l38 52 M859 610 l-38 52 M846 570 l-62 -20" {Lw(5)}/>
+<path d="M250 692 H1350" {L}/>
+<path d="M300 692 l10 -22 l10 22 M1240 692 l10 -22 l10 22 M1010 692 l8 -18 l8 18" {Lw(5)}/>
+''', 'Line drawing of a soccer ball in front of a goal with a coral sun in the sky')
+
+# 21 Sample origin essay — alarm clock at sunrise
+ART['the-morning-i-stopped-rehearsing-the-worst'] = ('sand', f'''
+{arcs(800, 700, (420, 330, 250))}
+{horizon()}
+<circle cx="800" cy="470" r="165" fill="{PAPER}"/>
+<circle cx="800" cy="470" r="165" {L}/>
+<path d="M800 470 V375 M800 470 L870 505" {L}/>
+<circle cx="800" cy="470" r="10" fill="{INK}"/>
+<path d="M650 345 a70 70 0 0 1 90 -75 z M950 345 a70 70 0 0 0 -90 -75 z" fill="{CORAL}"/>
+<path d="M650 345 a70 70 0 0 1 90 -75 z M950 345 a70 70 0 0 0 -90 -75 z" {L}/>
+<path d="M700 610 L665 670 M900 610 L935 670" {L}/>
+{rays(800, 470, 190, 215, 12, 0, CORAL, 5, only_top=True)}
+''', 'Line drawing of an old-fashioned alarm clock with coral bells, set against a rising sun')
+
+def svg(slug):
+    bg, body, _ = ART[slug]
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'
+
+if __name__ == '__main__':
+    out = sys.argv[1]
+    os.makedirs(out, exist_ok=True)
+    meta = {}
+    for slug, (bg, body, alt) in ART.items():
+        open(os.path.join(out, slug + '.svg'), 'w').write(svg(slug))
+        meta[slug] = alt
+    json.dump(meta, open(os.path.join(out, 'alts.json'), 'w'), indent=1)
+    print(len(ART), 'covers')

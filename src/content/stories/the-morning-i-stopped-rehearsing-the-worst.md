@@ -8,6 +8,8 @@ date: 2027-01-05
 author: What is the Best
 topic: connect
 format: essay
+cover: /images/covers/the-morning-i-stopped-rehearsing-the-worst.png
+coverAlt: Line drawing of an old-fashioned alarm clock with coral bells, set against a rising sun
 tryIt: Tomorrow, before you check your phone, ask the question and write down one answer.
 featured: true
 # This is a SAMPLE post so you can see how a story looks. It stays hidden on the

@@ -7,6 +7,8 @@ description: 'A simple family gratitude jar idea built on one question: what was
 date: 2026-12-01
 topic: build-up
 format: activity
+cover: /images/covers/family-best-thing-jar.png
+coverAlt: Line drawing of a glass jar full of folded paper notes with a coral lid and little sparkles
 tryIt: Find any jar in your kitchen tonight, cut a few slips of paper, and ask everyone at dinner for one best thing to put in it.
 draft: true
 ---

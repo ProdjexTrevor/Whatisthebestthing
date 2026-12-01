@@ -7,6 +7,8 @@ description: 'How to write a thank-you note that means something: a simple four-
 date: 2026-12-01
 topic: build-up
 format: activity
+cover: /images/covers/how-to-write-a-thank-you-note.png
+coverAlt: Line drawing of an envelope with a sun stamp and a pen resting beside it
 tryIt: Write one thank-you note this week to someone who has never been formally thanked for something they did.
 draft: true
 ---

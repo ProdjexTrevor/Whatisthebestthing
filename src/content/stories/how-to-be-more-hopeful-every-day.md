@@ -7,6 +7,8 @@ description: 'A simple, practical way to be more hopeful every day: when to ask 
 date: 2026-12-01
 topic: connect
 format: essay
+cover: /images/covers/how-to-be-more-hopeful-every-day.png
+coverAlt: Line drawing of a steaming cup of coffee with a small coral sun rising above it
 tryIt: Set a reminder for tomorrow morning that just says "best thing?" and answer it before you look at anything else.
 featured: true
 draft: true

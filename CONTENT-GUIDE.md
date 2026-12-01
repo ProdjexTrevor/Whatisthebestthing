@@ -56,6 +56,7 @@ More writing.
 | `format` | `essay` (a reflection), `story` (something that happened), `activity` (something to do: prompts, a challenge, a plan), or `video`. |
 | `tryIt` | The "Try it this week" prompt at the end. One small, doable action. |
 | `cover` | Optional photo. Put the image in `public/images/` and write `/images/file-name.jpg`. Without one, the site draws a simple illustration for the topic. |
+| `cover` (drawn) | Line-art covers in the site's style live in `public/images/covers/`. They're drawn by `design/covers/covers.py` — ask Claude to "draw a cover" for a new post. |
 | `video` | For videos: the **embed** link. On YouTube: Share → Embed, and copy the `src` address. |
 
 ## The four topics

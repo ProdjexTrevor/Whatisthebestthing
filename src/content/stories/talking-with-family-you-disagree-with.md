@@ -7,6 +7,8 @@ description: How to talk with family you disagree with and still enjoy being tog
 date: 2026-12-01
 topic: relate
 format: essay
+cover: /images/covers/talking-with-family-you-disagree-with.png
+coverAlt: Line drawing of a long family table with chairs, a pie in the middle and a warm hanging lamp above
 tryIt: Before your next family gathering, decide on one thing you'd love to talk about that has nothing to do with the disagreement.
 draft: true
 ---

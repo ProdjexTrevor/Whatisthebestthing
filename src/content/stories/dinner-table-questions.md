@@ -7,6 +7,8 @@ description: 41 good questions to ask at dinner with family, friends or new peop
 date: 2026-12-01
 topic: relate
 format: activity
+cover: /images/covers/dinner-table-questions.png
+coverAlt: Line drawing of a dinner plate with a fork and knife and a yellow speech bubble holding a question mark
 tryIt: Tonight at dinner, ask "What was the best part of your day?" — and let everyone answer before anyone moves on.
 draft: true
 ---

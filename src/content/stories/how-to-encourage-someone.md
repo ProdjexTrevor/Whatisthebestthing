@@ -7,6 +7,8 @@ description: 'How to encourage someone in a way that lands: why specific words m
 date: 2026-12-01
 topic: build-up
 format: essay
+cover: /images/covers/how-to-encourage-someone.png
+coverAlt: Line drawing of a large speech bubble with a bright coral sun inside it
 tryIt: Before the end of today, tell one person — specifically — something you admire about them.
 draft: true
 ---

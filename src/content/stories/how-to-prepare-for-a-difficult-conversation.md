@@ -7,6 +7,8 @@ description: How to prepare for a difficult conversation by asking what the best
 date: 2026-12-01
 topic: connect
 format: essay
+cover: /images/covers/how-to-prepare-for-a-difficult-conversation.png
+coverAlt: Line drawing of two chairs facing each other across a small table, with a sun between them
 tryIt: Think of one conversation you've been avoiding. Write down the best thing that could happen in it, in one sentence.
 draft: true
 ---

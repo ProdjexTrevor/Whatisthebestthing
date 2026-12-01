@@ -7,6 +7,8 @@ description: 'How to deal with difficult people with kindness, without being a p
 date: 2026-12-01
 topic: relate
 format: essay
+cover: /images/covers/seeing-the-best-in-difficult-people.png
+coverAlt: Line drawing of a spiky cactus in a pot with a coral flower blooming on top
 tryIt: Think of one difficult person in your life and write down one true, good thing about them.
 draft: true
 ---
