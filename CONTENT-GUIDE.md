@@ -77,7 +77,7 @@ More writing.
 ## Other things you can edit
 
 - **The daily question** on the homepage: `src/data/questions.ts`. One question per line, in quotes, ending with a comma.
-- **Host ideas**: `src/data/host-ideas.ts`. Add ideas under any mood.
+- **Host ideas**: `src/data/host-library.ts`. See `brain/host-quiz.md` for how to add an idea and how the quiz scores.
 - **Site name, menu and newsletter**: `src/site.config.ts`.
 - **About page**: `src/pages/about.astro` — the paragraphs are plain text between `<p>` and `</p>`.
 

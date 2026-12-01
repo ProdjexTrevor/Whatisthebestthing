@@ -1,58 +1,203 @@
 ---
 import Base from '../layouts/Base.astro';
 import CornerSun from '../components/CornerSun.astro';
-import { moods, sizes, ideas } from '../data/host-ideas';
+import { library, twists, tableQuestions } from '../data/host-library';
+import { questions, styles } from '../data/host-quiz';
 
-const first = ideas[moods[0].id][0];
-const data = JSON.stringify({ ideas, tips: Object.fromEntries(sizes.map((s) => [s.id, s.tip])) });
+const moods = [
+  { id: 'cozy', label: 'Cozy' },
+  { id: 'lively', label: 'Lively' },
+  { id: 'outdoors', label: 'Outdoors' },
+  { id: 'kids', label: 'Kid-friendly' },
+  { id: 'quick', label: 'Last-minute' },
+];
+const sizes = [
+  { id: 'small', label: '2–4 people', tip: 'Keep it at the kitchen table. Fewer people, longer conversations.' },
+  { id: 'medium', label: '5–10 people', tip: 'Ask two people to bring a dish. It turns guests into co-hosts.' },
+  { id: 'large', label: '10+ people', tip: 'Set up stations so people mingle, and greet everyone at the door yourself.' },
+];
+const first = library.find((i) => i.moods.includes('cozy') && i.sizes.includes('small'))!;
+const data = JSON.stringify({ library, twists, tableQuestions, questions, styles, tips: Object.fromEntries(sizes.map((s) => [s.id, s.tip])) });
+const total = questions.length;
 ---
 
-<Base title="Hosting ideas: what to host at home this week" description="Get an easy idea for your next gathering at home. Pick a mood and group size for what to host, what to serve and the invite text to send.">
+<Base
+  title="Hosting ideas: what to host at home this week"
+  description="Take the hosting quiz to find your hosting style, or get an instant idea for your next gathering: what to host, what to serve and the invite to send."
+>
   <section class="wrap intro">
-    <p class="eyebrow">Host · an idea for your next gathering</p>
-    <h1>What's the <em class="accent">best</em> night you could host this week?</h1>
-    <p class="lede">Answer two quick questions. We'll suggest the gathering, what to serve and the first text to send.</p>
+    <p class="eyebrow">Host · ideas for your next gathering</p>
+    <h1>What's the <em class="accent">best</em> night you could host?</h1>
+    <p class="lede">Find your hosting style with a short quiz, get a quick idea in two taps, or let us surprise you.</p>
   </section>
 
-  <section class="wrap picker" id="host-picker" data-host={data}>
-    <div class="questions">
-      <fieldset>
-        <legend>1. What's the mood?</legend>
-        <div class="chips">
-          {moods.map((m, i) => (
-            <button class="btn" type="button" data-mood={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.label}</button>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>2. How many people?</legend>
-        <div class="chips">
-          {sizes.map((s, i) => (
-            <button class="btn" type="button" data-size={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>
-          ))}
-        </div>
-      </fieldset>
-    </div>
+  <div id="host-app" data-host={data}>
+    <nav class="wrap modes" aria-label="Ways to get an idea">
+      <button type="button" class="mode" data-mode="quiz" aria-pressed="false">
+        <span class="mode-kicker">{total} questions · about 3 minutes</span>
+        <span class="mode-title">Take the hosting quiz</span>
+        <span class="mode-desc">Find out what kind of gatherings you're made for, with ideas to match.</span>
+      </button>
+      <button type="button" class="mode" data-mode="quick" aria-pressed="true">
+        <span class="mode-kicker">Two taps</span>
+        <span class="mode-title">Quick idea</span>
+        <span class="mode-desc">Pick a mood and a group size.</span>
+      </button>
+      <button type="button" class="mode" data-mode="surprise" aria-pressed="false">
+        <span class="mode-kicker">Random</span>
+        <span class="mode-title">Surprise me</span>
+        <span class="mode-desc">A random gathering, a twist and a question for the table.</span>
+      </button>
+    </nav>
 
-    <div class="practice result" aria-live="polite">
-      <CornerSun />
-      <p class="eyebrow">Try this</p>
-      <h2 data-out="title">{first.title}</h2>
-      <p class="what" data-out="what">{first.what}</p>
-      <div class="details">
-        <div><p class="eyebrow">Serve</p><p data-out="serve">{first.serve}</p></div>
-        <div><p class="eyebrow">For your group</p><p data-out="tip">{sizes[0].tip}</p></div>
+    <!-- QUIZ -->
+    <section class="wrap panel" data-panel="quiz" hidden aria-label="Hosting quiz">
+      <div class="quiz" data-quiz>
+        <div class="progress" aria-hidden="true"><span data-progress-bar></span></div>
+        <p class="eyebrow" data-progress-text aria-live="polite">Question 1 of {total}</p>
+        <form data-quiz-form>
+          {questions.map((q, qi) => (
+            <fieldset class="q" data-q={qi} hidden={qi !== 0}>
+              <legend>{q.prompt}</legend>
+              {q.help && <p class="help">{q.help}</p>}
+              {q.kind === 'choice' ? (
+                <div class="options">
+                  {q.options.map((o, oi) => (
+                    <label class="option">
+                      <input type="radio" name={q.id} value={oi} />
+                      <span>{o.label}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : (
+                <div class="scale">
+                  <div class="scale-row">
+                    {[1, 2, 3, 4, 5].map((v) => (
+                      <label class="dot">
+                        <input type="radio" name={q.id} value={v} aria-label={`${v} of 5${v === 1 ? ` — ${q.low}` : v === 5 ? ` — ${q.high}` : ''}`} />
+                        <span aria-hidden="true">{v}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <div class="scale-ends" aria-hidden="true"><span>{q.low}</span><span>{q.high}</span></div>
+                </div>
+              )}
+            </fieldset>
+          ))}
+          <div class="quiz-nav">
+            <button type="button" class="btn" data-back disabled>Back</button>
+            <button type="button" class="btn btn-solid" data-next disabled>Next</button>
+          </div>
+        </form>
       </div>
-      <div class="bubble">
+
+      <div class="results" data-results hidden>
+        <div class="result-head">
+          <p class="eyebrow">Your hosting style</p>
+          <h2 data-r="name" tabindex="-1"></h2>
+          <p class="result-tagline" data-r="tagline"></p>
+          <p class="result-desc" data-r="description"></p>
+          <p class="also" data-r="second"></p>
+        </div>
+        <div class="result-grid">
+          <div>
+            <h3 class="small-head">What you're great at</h3>
+            <ul class="strengths" data-r="strengths"></ul>
+            <h3 class="small-head">One tip</h3>
+            <p data-r="tip"></p>
+          </div>
+          <div>
+            <h3 class="small-head">Your mix</h3>
+            <p class="mix-note">How your answers split across the six hosting styles.</p>
+            <ul class="bars" data-r="bars"></ul>
+          </div>
+        </div>
+        <h3 class="ideas-head">Gatherings made for you</h3>
+        <div class="idea-grid" data-r="ideas"></div>
+        <div class="buttons">
+          <button type="button" class="btn btn-solid" data-more-ideas>Show me 3 more</button>
+          <button type="button" class="btn" data-retake>Retake the quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK IDEA -->
+    <section class="wrap panel picker" data-panel="quick" aria-label="Quick idea">
+      <div class="questions">
+        <fieldset>
+          <legend>1. What's the mood?</legend>
+          <div class="chips">
+            {moods.map((m, i) => (
+              <button class="btn" type="button" data-mood={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.label}</button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. How many people?</legend>
+          <div class="chips">
+            {sizes.map((s, i) => (
+              <button class="btn" type="button" data-size={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div class="practice result-card" aria-live="polite" data-quick-card>
+        <CornerSun />
+        <p class="eyebrow">Try this</p>
+        <h2 data-out="title">{first.title}</h2>
+        <p class="what" data-out="what">{first.what}</p>
+        <div class="details">
+          <div><p class="eyebrow">Serve</p><p data-out="serve">{first.serve}</p></div>
+          <div><p class="eyebrow">For your group</p><p data-out="tip">{sizes[0].tip}</p></div>
+        </div>
+        <div class="bubble">
+          <p class="label">The first text</p>
+          <p data-out="text">{first.text}</p>
+        </div>
+        <div class="buttons">
+          <button class="btn btn-light" type="button" data-copy>Copy the text</button>
+          <button class="btn btn-ghost-light" type="button" data-next-idea>Another idea</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURPRISE -->
+    <section class="wrap panel" data-panel="surprise" hidden aria-label="Surprise me">
+      <div class="practice result-card surprise" aria-live="polite" data-surprise-card>
+        <CornerSun />
+        <p class="eyebrow">Your random gathering</p>
+        <h2 data-s="title"></h2>
+        <p class="what" data-s="what"></p>
+        <div class="details">
+          <div><p class="eyebrow">Serve</p><p data-s="serve"></p></div>
+          <div><p class="eyebrow">The twist</p><p data-s="twist"></p></div>
+          <div><p class="eyebrow">Ask the table</p><p data-s="question"></p></div>
+        </div>
+        <div class="bubble">
+          <p class="label">The first text</p>
+          <p data-s="text"></p>
+        </div>
+        <div class="buttons">
+          <button class="btn btn-light" type="button" data-shuffle>Surprise me again</button>
+          <button class="btn btn-ghost-light" type="button" data-copy-s>Copy the text</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <template id="idea-card">
+    <article class="idea">
+      <h4 data-i="title"></h4>
+      <p class="tags" data-i="tags"></p>
+      <p data-i="what"></p>
+      <p class="serve"><strong>Serve:</strong> <span data-i="serve"></span></p>
+      <div class="bubble light">
         <p class="label">The first text</p>
-        <p data-out="text">{first.text}</p>
+        <p data-i="text"></p>
       </div>
-      <div class="buttons">
-        <button class="btn btn-light" type="button" data-copy>Copy the text</button>
-        <button class="btn btn-ghost-light" type="button" data-next>Another idea</button>
-      </div>
-    </div>
-  </section>
+      <button type="button" class="btn copy-small" data-copy-idea>Copy the text</button>
+    </article>
+  </template>
 
   <section style="border-top: 1px solid var(--line)">
     <div class="wrap closing">
@@ -63,64 +208,361 @@ const data = JSON.stringify({ ideas, tips: Object.fromEntries(sizes.map((s) => [
 </Base>
 
 <script>
-  type Idea = { title: string; what: string; serve: string; text: string };
-  const root = document.getElementById('host-picker')!;
-  const { ideas, tips } = JSON.parse(root.dataset.host!) as { ideas: Record<string, Idea[]>; tips: Record<string, string> };
-  let mood = 'cozy';
-  let size = 'small';
-  let n = 0;
-  const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+  type Points = Record<string, number>;
+  type Idea = {
+    id: string; title: string; what: string; serve: string; text: string; types: string[]; moods: string[];
+    sizes: string[]; setting: string; kids: string; food: string; recurring: boolean; prep: string;
+  };
+  type Option = { label: string; points: Points; size?: string; setting?: string; kids?: string; food?: string; recurring?: boolean; prep?: string };
+  type Question =
+    | { id: string; kind: 'choice'; prompt: string; options: Option[] }
+    | { id: string; kind: 'scale'; prompt: string; low: string; high: string; low_points: Points; high_points: Points };
+  type Style = { id: string; name: string; tagline: string; description: string; strengths: string[]; tip: string };
 
-  function show() {
-    const list = ideas[mood];
+  const app = document.getElementById('host-app')!;
+  const D = JSON.parse(app.dataset.host!) as {
+    library: Idea[]; twists: string[]; tableQuestions: string[]; questions: Question[]; styles: Style[]; tips: Record<string, string>;
+  };
+  const $ = (sel: string, root: ParentNode = app) => root.querySelector<HTMLElement>(sel)!;
+  const $$ = (sel: string, root: ParentNode = app) => Array.from(root.querySelectorAll<HTMLElement>(sel));
+  const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+  let lastStyle: string | null = null;
+
+  async function copy(text: string, btn: HTMLElement, label: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+    } catch {
+      btn.textContent = 'Copy failed';
+    }
+    setTimeout(() => (btn.textContent = label), 2000);
+  }
+
+  // ---------- modes ----------
+  function showMode(mode: string) {
+    $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    $$('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== mode));
+    if (mode === 'surprise') surprise();
+  }
+  $$('[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => {
+      showMode(b.dataset.mode!);
+      // On phones the mode cards stack, so bring the chosen panel into view.
+      if (window.innerWidth < 760) $(`[data-panel="${b.dataset.mode}"]`).scrollIntoView({ block: 'start' });
+    }),
+  );
+
+  // ---------- quick idea ----------
+  let mood = 'cozy', size = 'small', n = 0;
+  const qcard = $('[data-quick-card]');
+  const out = (k: string) => $(`[data-out="${k}"]`, qcard);
+  function quickList() {
+    const want = size === 'large' ? ['large', 'xl'] : [size];
+    const exact = D.library.filter((i) => i.moods.includes(mood) && i.sizes.some((s) => want.includes(s)));
+    return exact.length ? exact : D.library.filter((i) => i.moods.includes(mood));
+  }
+  function showQuick() {
+    const list = quickList();
     const idea = list[n % list.length];
     out('title').textContent = idea.title;
     out('what').textContent = idea.what;
     out('serve').textContent = idea.serve;
     out('text').textContent = idea.text;
-    out('tip').textContent = tips[size];
+    out('tip').textContent = D.tips[size];
   }
   function press(attr: string, value: string) {
-    root.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)));
+    $$(`[${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)));
+  }
+  $$('[data-mood]').forEach((b) => b.addEventListener('click', () => { mood = b.dataset.mood!; n = 0; press('data-mood', mood); showQuick(); }));
+  $$('[data-size]').forEach((b) => b.addEventListener('click', () => { size = b.dataset.size!; n = 0; press('data-size', size); showQuick(); }));
+  $('[data-next-idea]').addEventListener('click', () => { n += 1; showQuick(); });
+  const qCopy = $('[data-copy]');
+  qCopy.addEventListener('click', () => copy(out('text').textContent ?? '', qCopy, 'Copy the text'));
+
+  // ---------- surprise me ----------
+  const scard = $('[data-surprise-card]');
+  const sOut = (k: string) => $(`[data-s="${k}"]`, scard);
+  function surprise() {
+    const pool = lastStyle && Math.random() < 0.7 ? D.library.filter((i) => i.types.includes(lastStyle!)) : D.library;
+    const idea = pick(pool);
+    sOut('title').textContent = idea.title;
+    sOut('what').textContent = idea.what;
+    sOut('serve').textContent = idea.serve;
+    sOut('twist').textContent = pick(D.twists);
+    sOut('question').textContent = pick(D.tableQuestions);
+    sOut('text').textContent = idea.text;
+  }
+  $('[data-shuffle]').addEventListener('click', surprise);
+  const sCopy = $('[data-copy-s]');
+  sCopy.addEventListener('click', () => copy(sOut('text').textContent ?? '', sCopy, 'Copy the text'));
+
+  // ---------- quiz ----------
+  const form = $('[data-quiz-form]') as HTMLFormElement;
+  const qs = $$('fieldset.q', form);
+  const back = $('[data-back]') as HTMLButtonElement;
+  const next = $('[data-next]') as HTMLButtonElement;
+  const total = D.questions.length;
+  let step = 0;
+
+  const answerOf = (i: number) => form.querySelector<HTMLInputElement>(`input[name="${D.questions[i].id}"]:checked`)?.value;
+
+  function render() {
+    qs.forEach((f, i) => (f.hidden = i !== step));
+    $('[data-progress-text]').textContent = `Question ${step + 1} of ${total}`;
+    $('[data-progress-bar]').style.width = `${((step + 1) / total) * 100}%`;
+    back.disabled = step === 0;
+    next.disabled = answerOf(step) === undefined;
+    next.textContent = step === total - 1 ? 'See my results' : 'Next';
+  }
+  function focusQuestion() {
+    qs[step].querySelector<HTMLInputElement>('input:checked, input')?.focus();
+  }
+  form.addEventListener('change', () => (next.disabled = answerOf(step) === undefined));
+  back.addEventListener('click', () => { if (step > 0) { step--; render(); focusQuestion(); } });
+  next.addEventListener('click', () => {
+    if (answerOf(step) === undefined) return;
+    if (step < total - 1) { step++; render(); focusQuestion(); } else showResults();
+  });
+
+  type Profile = { scores: Points; size?: string; setting?: string; kids?: string; food?: string; recurring?: boolean; prep?: string };
+
+  function score(): Profile {
+    const p: Profile = { scores: Object.fromEntries(D.styles.map((s) => [s.id, 0])) };
+    const add = (pts: Points, mult = 1) => { for (const k in pts) p.scores[k] += pts[k] * mult; };
+    D.questions.forEach((q, i) => {
+      const v = answerOf(i);
+      if (v === undefined) return;
+      if (q.kind === 'scale') {
+        const x = Number(v);
+        add(q.low_points, 5 - x);
+        add(q.high_points, x - 1);
+      } else {
+        const o = q.options[Number(v)];
+        add(o.points);
+        if (o.size) p.size = o.size;
+        if (o.setting) p.setting = p.setting === 'small-space' && o.setting === 'outdoor' ? 'small-space' : o.setting;
+        if (o.kids) p.kids = o.kids;
+        if (o.food) p.food = o.food;
+        if (o.recurring !== undefined) p.recurring = o.recurring;
+        if (o.prep) p.prep = o.prep;
+      }
+    });
+    return p;
   }
 
-  root.querySelectorAll<HTMLButtonElement>('[data-mood]').forEach((b) =>
-    b.addEventListener('click', () => { mood = b.dataset.mood!; n = 0; press('data-mood', mood); show(); }),
-  );
-  root.querySelectorAll<HTMLButtonElement>('[data-size]').forEach((b) =>
-    b.addEventListener('click', () => { size = b.dataset.size!; press('data-size', size); show(); }),
-  );
-  root.querySelector('[data-next]')!.addEventListener('click', () => { n += 1; show(); });
-  const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(out('text').textContent ?? '');
-      copy.textContent = 'Copied';
-    } catch {
-      copy.textContent = 'Copy failed';
+  function rankIdeas(p: Profile, top: string, second: string): Idea[] {
+    const fit = (i: Idea) => {
+      let s = i.types[0] === top ? 4 : i.types.includes(top) ? 3 : 0;
+      if (i.types.includes(second)) s += 1.5;
+      if (p.size) s += i.sizes.includes(p.size) ? 1.5 : -1.5;
+      if (p.setting === 'outdoor' && (i.setting === 'outdoor' || i.setting === 'either')) s += 1;
+      if (p.setting === 'away' && i.setting === 'away') s += 1.5;
+      if (p.setting === 'small-space' && i.setting === 'outdoor') s -= 1;
+      if (p.kids === 'centered' && i.kids === 'centered') s += 1.5;
+      if (p.kids === 'no' && i.kids === 'centered') s -= 3;
+      if (p.food && p.food === i.food) s += 1;
+      if (p.food === 'light' && i.food === 'host') s -= 1;
+      if (p.recurring !== undefined) s += p.recurring === i.recurring ? 1.5 : -0.5;
+      if (p.prep === 'quick' && i.prep === 'weeks') s -= 2;
+      if (p.prep && p.prep === i.prep) s += 0.5;
+      return s + Math.random() * 0.4; // gentle shuffle between near-ties
+    };
+    return D.library.map((i) => [fit(i), i] as const).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  }
+
+  let ranked: Idea[] = [];
+  let shown = 0;
+  const tpl = document.getElementById('idea-card') as HTMLTemplateElement;
+  const sizeLabel: Record<string, string> = { small: '2–4', medium: '5–10', large: '11–20', xl: '20+' };
+
+  function renderIdeas() {
+    const grid = $('[data-r="ideas"]');
+    grid.replaceChildren();
+    const top = ranked.slice(0, 9); // cycle through the 9 best matches
+    if (shown >= top.length) shown = 0;
+    top.slice(shown, shown + 3).forEach((idea) => {
+      const node = tpl.content.cloneNode(true) as DocumentFragment;
+      const set = (k: string, v: string) => ((node.querySelector(`[data-i="${k}"]`) as HTMLElement).textContent = v);
+      set('title', idea.title);
+      set('what', idea.what);
+      set('serve', idea.serve);
+      set('text', idea.text);
+      set('tags', [
+        idea.sizes.map((s) => sizeLabel[s]).join(' / ') + ' people',
+        idea.recurring ? 'Great as a tradition' : 'One-time',
+        idea.setting === 'outdoor' ? 'Outdoors' : idea.setting === 'away' ? 'Away from home' : 'At home',
+      ].join(' · '));
+      const btn = node.querySelector('[data-copy-idea]') as HTMLElement;
+      btn.addEventListener('click', () => copy(idea.text, btn, 'Copy the text'));
+      grid.appendChild(node);
+    });
+    shown += 3;
+  }
+
+  // Raw points favor styles that appear in more answers, so each style is compared with how
+  // a random set of answers would score it (a z-score). See brain/host-quiz.md.
+  const stats: Record<string, { mean: number; sd: number }> = {};
+  for (const st of D.styles) {
+    let mean = 0, variance = 0;
+    for (const q of D.questions) {
+      const vals = q.kind === 'scale'
+        ? [1, 2, 3, 4, 5].map((v) => (q.low_points[st.id] ?? 0) * (5 - v) + (q.high_points[st.id] ?? 0) * (v - 1))
+        : q.options.map((o) => o.points[st.id] ?? 0);
+      const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+      mean += m;
+      variance += vals.reduce((a, b) => a + (b - m) ** 2, 0) / vals.length;
     }
-    setTimeout(() => (copy.textContent = 'Copy the text'), 2000);
+    stats[st.id] = { mean, sd: Math.sqrt(variance) || 1 };
+  }
+  const z = (id: string, raw: number) => (raw - stats[id].mean) / stats[id].sd;
+
+  function showResults() {
+    const p = score();
+    const zs: Record<string, number> = Object.fromEntries(D.styles.map((s) => [s.id, z(s.id, p.scores[s.id])]));
+    const order = [...D.styles].sort((a, b) => zs[b.id] - zs[a.id]);
+    const [top, second] = order;
+    lastStyle = top.id;
+    const set = (k: string, v: string) => ($(`[data-r="${k}"]`).textContent = v);
+    set('name', top.name);
+    set('tagline', top.tagline);
+    set('description', top.description);
+    set('second', `With a streak of ${second.name}: ${second.tagline.charAt(0).toLowerCase()}${second.tagline.slice(1)}`);
+    set('tip', top.tip);
+    $('[data-r="strengths"]').replaceChildren(...top.strengths.map((s) => Object.assign(document.createElement('li'), { textContent: s })));
+    // "Your mix": a softened softmax of the z-scores, so the six shares add up to 100%.
+    const ex: Record<string, number> = Object.fromEntries(D.styles.map((s) => [s.id, Math.exp(zs[s.id] / 2)]));
+    const exSum = Object.values(ex).reduce((a, b) => a + b, 0);
+    $('[data-r="bars"]').replaceChildren(
+      ...order.map((s) => {
+        const pct = Math.round((ex[s.id] / exSum) * 100);
+        const li = document.createElement('li');
+        const label = Object.assign(document.createElement('span'), { className: 'bar-label', textContent: s.name.replace(/^The /, '') });
+        const track = Object.assign(document.createElement('span'), { className: 'bar-track' });
+        const fill = Object.assign(document.createElement('span'), { className: 'bar-fill' });
+        fill.style.width = `${Math.max(pct, 2)}%`;
+        track.appendChild(fill);
+        const pctEl = Object.assign(document.createElement('span'), { className: 'bar-pct', textContent: `${pct}%` });
+        li.append(label, track, pctEl);
+        if (s.id === top.id) li.classList.add('top');
+        return li;
+      }),
+    );
+    ranked = rankIdeas(p, top.id, second.id);
+    shown = 0;
+    renderIdeas();
+    $('[data-quiz]').hidden = true;
+    $('[data-results]').hidden = false;
+    $('[data-r="name"]').focus();
+  }
+
+  $('[data-more-ideas]').addEventListener('click', renderIdeas);
+  $('[data-retake]').addEventListener('click', () => {
+    form.reset();
+    step = 0;
+    $('[data-results]').hidden = true;
+    $('[data-quiz]').hidden = false;
+    render();
+    focusQuestion();
   });
+
+  render();
+  // Open straight to a mode with /host/#quiz or /host/#surprise
+  if (location.hash === '#quiz' || location.hash === '#surprise') showMode(location.hash.slice(1));
 </script>
 
 <style>
-  .intro { padding-top: 72px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; }
+  .intro { padding-top: 72px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 18px; }
   .intro h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.5vw, 92px); line-height: 1; letter-spacing: -0.02em; max-width: 960px; }
   .lede { margin: 0; max-width: 560px; font-size: 19px; color: var(--muted); }
-  .picker { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; padding-top: 24px; padding-bottom: 96px; }
+
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding-bottom: 40px; }
+  .mode {
+    text-align: left; font: inherit; color: var(--ink); background: transparent; cursor: pointer;
+    border: 1px solid var(--ink); border-radius: var(--radius); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .mode:hover { background: var(--sand); }
+  .mode[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .mode[aria-pressed='true'] .mode-kicker, .mode[aria-pressed='true'] .mode-desc { color: var(--on-ink-muted); }
+  .mode-kicker { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-2); }
+  .mode-title { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+  .mode-desc { font-size: 15px; color: var(--muted); }
+
+  .panel { padding-bottom: 96px; }
+  .panel[hidden] { display: none; }
+  .picker { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
   .questions { flex: 1 1 360px; display: flex; flex-direction: column; gap: 40px; }
-  fieldset { margin: 0; padding: 0; border: 0; }
-  legend { padding: 0; margin-bottom: 16px; font-family: var(--serif); font-size: 30px; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 16px; font-family: var(--serif); font-size: 30px; line-height: 1.15; }
   .questions .btn { font-weight: 400; }
   .questions .btn[aria-pressed='true'] { font-weight: 500; }
-  .result { flex: 1 1 520px; padding: 44px; gap: 22px; }
-  .result h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.5vw, 60px); line-height: 1; }
-  .result .what { font-size: 18px; color: #e4e0d7; max-width: 520px; }
+
+  .result-card { flex: 1 1 520px; padding: 44px; gap: 22px; }
+  .result-card h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.5vw, 60px); line-height: 1; }
+  .result-card .what { font-size: 18px; color: #e4e0d7; max-width: 560px; }
   .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; border-top: 1px solid #3a3a3a; padding-top: 22px; }
   .details > div { display: flex; flex-direction: column; gap: 6px; }
-  .bubble { background: var(--paper); color: var(--ink); border-radius: 18px 18px 18px 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; max-width: 460px; }
+  .bubble { background: var(--paper); color: var(--ink); border-radius: 18px 18px 18px 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+  .bubble p { margin: 0; }
   .bubble .label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
   .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .surprise { max-width: 900px; }
+
+  /* quiz */
+  .quiz { max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
+  .quiz[hidden], .results[hidden], .q[hidden] { display: none; }
+  .progress { height: 4px; background: var(--soft-line); border-radius: 999px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--coral); transition: width 0.25s ease; }
+  .q legend { font-size: clamp(32px, 4vw, 44px); margin-bottom: 20px; }
+  .help { margin: -8px 0 18px; color: var(--muted); }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 14px; cursor: pointer; background: #fff; }
+  .option:hover { background: var(--sand); }
+  .option input { width: 20px; height: 20px; accent-color: var(--ink); flex: 0 0 auto; margin: 0; }
+  .option:has(input:checked) { background: var(--ink); color: var(--paper); }
+  .option:has(input:checked) input { accent-color: var(--coral); }
+  .option:has(input:focus-visible) { outline: 2px solid var(--coral-text); outline-offset: 3px; }
+  .scale { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+  .scale-row { display: flex; justify-content: space-between; gap: 8px; }
+  .dot { position: relative; cursor: pointer; }
+  .dot input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .dot span { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--ink); background: #fff; font-family: var(--serif); font-size: 26px; }
+  .dot:hover span { background: var(--sand); }
+  .dot input:checked + span { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+  .dot input:focus-visible + span { outline: 2px solid var(--coral-text); outline-offset: 3px; }
+  .scale-ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  @media (max-width: 480px) { .dot span { width: 52px; height: 52px; } }
+  .quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* results */
+  .results { display: flex; flex-direction: column; gap: 40px; }
+  .result-head { display: flex; flex-direction: column; gap: 14px; max-width: 820px; }
+  .result-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.02em; outline: none; }
+  .result-tagline { margin: 0; font-family: var(--serif); font-style: italic; font-size: 28px; color: var(--coral-text); line-height: 1.2; }
+  .result-desc { margin: 0; font-size: 19px; color: var(--muted); }
+  .also { margin: 0; font-size: 15px; color: var(--muted-2); }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; border-top: 1px solid var(--line); padding-top: 32px; }
+  .result-grid p { margin: 0 0 24px; }
+  .small-head { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-2); font-weight: 500; }
+  .strengths { margin: 0 0 28px; padding-left: 1.2em; }
+  .strengths :global(li + li) { margin-top: 6px; }
+  .bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .bars :global(li) { display: grid; grid-template-columns: 150px 1fr 44px; gap: 12px; align-items: center; font-size: 15px; }
+  .bars :global(.bar-track) { height: 10px; background: var(--soft-line); border-radius: 999px; overflow: hidden; }
+  .bars :global(.bar-fill) { display: block; height: 100%; background: var(--muted-2); border-radius: 999px; }
+  .bars :global(li.top .bar-fill) { background: var(--coral); }
+  .bars :global(li.top) { font-weight: 600; }
+  .bars :global(.bar-pct) { text-align: right; color: var(--muted); }
+  .result-grid .mix-note { margin: -6px 0 16px; font-size: 14px; color: var(--muted); }
+  .ideas-head { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 40px; }
+  .idea-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: -16px; }
+  .idea-grid :global(.idea) { border: 1px solid var(--ink); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; background: #fff; }
+  .idea-grid :global(.idea h4) { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; }
+  .idea-grid :global(.idea p) { margin: 0; }
+  .idea-grid :global(.tags) { font-size: 13px; color: var(--muted-2); }
+  .idea-grid :global(.serve) { font-size: 15px; color: var(--muted); }
+  .idea-grid :global(.copy-small) { align-self: flex-start; min-height: 44px; padding: 0 18px; font-size: 14px; margin-top: auto; }
+
   .closing { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding-top: 48px; padding-bottom: 48px; }
   .closing p { margin: 0; font-family: var(--serif); font-size: 32px; }
 </style>

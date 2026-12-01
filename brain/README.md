@@ -11,6 +11,7 @@ write next and how a post gets made. Claude reads these files before drafting an
 | [04-pillars.md](04-pillars.md) | Connect, Relate, Gather, Build up — what belongs where; series ideas | a new theme emerges |
 | [05-formats.md](05-formats.md) | Essay, story, video, daily question, weekly email, social | you add a format |
 | [06-content-plan.md](06-content-plan.md) | Goals, rhythm, launch plan, weekly workflow, reviews | every 12 weeks |
+| [host-quiz.md](host-quiz.md) | How the Host quiz scores, the six hosting styles, how to add ideas | you add ideas or questions |
 | [07-seo.md](07-seo.md) | How we write to be found on Google; launch and monthly SEO checklists | Search Console shows something new |
 | [calendar.csv](calendar.csv) | Week-by-week schedule for the first 12 weeks | weekly |
 | [idea-bank.md](idea-bank.md) | Every post idea, its target search and its status | any time an idea hits |
