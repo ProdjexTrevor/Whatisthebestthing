@@ -1,7 +1,7 @@
 ---
 title: The morning I stopped rehearsing the worst
 dek: What changed when one question replaced the conversation I'd been having with myself for years.
-date: 2026-12-01
+date: 2027-01-05
 author: What is the Best
 topic: connect
 format: essay

@@ -4,6 +4,7 @@ The website for **What is the Best** — writing, stories, video and small apps 
 question. Built with [Astro](https://astro.build) in the "Horizon" design.
 
 **Writing content?** Start with [CONTENT-GUIDE.md](CONTENT-GUIDE.md).
+**Planning content?** The voice guide, idea bank, story bank and 12-week calendar live in [brain/](brain/README.md).
 
 ## Pages
 
@@ -50,6 +51,7 @@ npm run preview  # previews that build
 ## Where things live
 
 ```
+brain/              ← content plan, voice guide, idea & story bank, calendar
 src/
   content/stories/   ← essays, stories and videos (one .md file each)
   data/              ← daily questions, Host ideas
