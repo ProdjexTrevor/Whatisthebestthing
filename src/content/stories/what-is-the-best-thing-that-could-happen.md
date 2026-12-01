@@ -11,7 +11,7 @@ cover: /images/covers/what-is-the-best-thing-that-could-happen.png
 coverAlt: Line drawing of a large question mark whose dot is a small coral sun rising on the horizon
 tryIt: Before your next conversation today, ask yourself what the best thing that could happen is — and then walk in looking for it.
 featured: true
-draft: true
+draft: false
 ---
 
 Most of us already ask a question before the moments that matter. We just ask the wrong one. Before the phone call, the meeting, the family dinner, the text we've been putting off, a quiet voice asks: *what is the worst thing that could happen?* And then it answers, in detail.

@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/how-to-celebrate-small-wins.png
 coverAlt: Line drawing of a cupcake with a single lit candle surrounded by confetti
 tryIt: The next time someone shares a bit of good news, stop what you're doing and ask them to tell you more.
-draft: true
+draft: false
 ---
 
 Most good news arrives quietly. A text that says "I passed!" A kid who finally learns to ride a bike. A friend whose scan came back clear. A coworker who finished the project that's been hanging over them for months.

@@ -10,7 +10,7 @@ format: activity
 cover: /images/covers/dinner-table-questions.png
 coverAlt: Line drawing of a dinner plate with a fork and knife and a yellow speech bubble holding a question mark
 tryIt: Tonight at dinner, ask "What was the best part of your day?" — and let everyone answer before anyone moves on.
-draft: true
+draft: false
 ---
 
 Dinner conversations tend to run on autopilot. "How was your day?" "Fine." "Anything new?" "Not really." Then everyone looks at their plate, or their phone.

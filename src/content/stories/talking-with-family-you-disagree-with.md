@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/talking-with-family-you-disagree-with.png
 coverAlt: Line drawing of a long family table with chairs, a pie in the middle and a warm hanging lamp above
 tryIt: Before your next family gathering, decide on one thing you'd love to talk about that has nothing to do with the disagreement.
-draft: true
+draft: false
 ---
 
 Somewhere between the mashed potatoes and the pie, someone says it. The comment about politics, or faith, or how you're raising your kids. The table goes quiet. Someone's fork stops halfway to their mouth. You can feel the evening tipping.

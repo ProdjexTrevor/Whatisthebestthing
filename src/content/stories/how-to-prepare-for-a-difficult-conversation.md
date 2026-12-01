@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/how-to-prepare-for-a-difficult-conversation.png
 coverAlt: Line drawing of two chairs facing each other across a small table, with a sun between them
 tryIt: Think of one conversation you've been avoiding. Write down the best thing that could happen in it, in one sentence.
-draft: true
+draft: false
 ---
 
 You know the feeling. There's a conversation you need to have — with a boss, a spouse, a parent, a friend who hurt you — and your mind has already had it a dozen times. In every version, it goes badly. They get defensive. You say the wrong thing. Something breaks that can't be fixed.

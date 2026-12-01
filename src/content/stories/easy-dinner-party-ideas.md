@@ -10,7 +10,7 @@ format: activity
 cover: /images/covers/easy-dinner-party-ideas.png
 coverAlt: Line drawing of a big soup pot with a ladle and three curls of steam rising
 tryIt: Pick one idea from this list, choose a night in the next two weeks, and invite two people today.
-draft: true
+draft: false
 ---
 
 A lot of us carry an idea of what a dinner party is supposed to look like: three courses, cloth napkins, everything timed perfectly. No wonder we rarely throw them.

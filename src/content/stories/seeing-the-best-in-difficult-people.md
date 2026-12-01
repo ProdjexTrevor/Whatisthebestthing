@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/seeing-the-best-in-difficult-people.png
 coverAlt: Line drawing of a spiky cactus in a pot with a coral flower blooming on top
 tryIt: Think of one difficult person in your life and write down one true, good thing about them.
-draft: true
+draft: false
 ---
 
 Almost everyone has one. The coworker who interrupts. The relative who knows exactly which comment will land. The neighbor who complains about everything. You feel your jaw tighten when their name shows up on your phone.

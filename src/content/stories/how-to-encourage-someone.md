@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/how-to-encourage-someone.png
 coverAlt: Line drawing of a large speech bubble with a bright coral sun inside it
 tryIt: Before the end of today, tell one person — specifically — something you admire about them.
-draft: true
+draft: false
 ---
 
 You watch a coworker handle a tense meeting with real grace. You notice how patient your friend is with her kids. You see your teenager stand up for someone. And you think: *that was really good.*

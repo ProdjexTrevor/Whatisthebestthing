@@ -13,24 +13,24 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | --- | --- | --- | --- | --- | --- | --- |
 | C01 | The text I almost didn't send | how to reach out to a friend after a long time | story | Reaching out first after a long silence | your story | planned |
 | C02 | What I rehearse before every phone call | how to stop overthinking before a phone call | essay | The worst-case rehearsal vs. what actually happens | your story | planned |
-| C03 | Asking the question before a hard conversation | how to prepare for a difficult conversation | essay | A practical walk-through of using the question before a difficult talk | — | drafting |
+| C03 | Asking the question before a hard conversation | how to prepare for a difficult conversation | essay | A practical walk-through of using the question before a difficult talk | — | published |
 | C04 | The stranger at the coffee shop | how to talk to strangers | story | Small talk that turned into something more | a story | idea |
 | C05 | Reconnecting with an old friend | how to reconnect with an old friend | story | The best thing that could happen if you called them | your story | idea |
-| C06 | First day, new place | how to make friends in a new city | essay | Moving, new job, new church, new school — walking in expecting good | — | drafting |
+| C06 | First day, new place | how to make friends in a new city | essay | Moving, new job, new church, new school — walking in expecting good | — | published |
 | C07 | We asked strangers the question | (video — no search target) | video | Street interviews: "What's the best thing that could happen today?" | filming | planned |
-| C08 | The 30-day best thing challenge | 30-day challenge for a better mindset | activity | One prompt a day for a month | — | drafting |
-| C09 | Morning prompts for expecting good things | morning journal prompts | activity | 31 prompts and a five-minute routine | — | drafting |
+| C08 | The 30-day best thing challenge | 30-day challenge for a better mindset | activity | One prompt a day for a month | — | published |
+| C09 | Morning prompts for expecting good things | morning journal prompts | activity | 31 prompts and a five-minute routine | — | published |
 
 ## Relate
 
 | ID | Working title | Target search | Format | Angle | Needs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | R01 | The story I told myself about them | how to stop assuming the worst about people | essay | Assuming the worst about someone, then learning the real story | your story | planned |
-| R02 | The best version of a difficult person | how to deal with difficult people with kindness | essay | Seeing someone hard to love through the question | — | drafting |
-| R03 | "What was the best part of your week?" | good questions to ask at dinner | activity | One question that changes dinner conversations | — | drafting |
-| R04 | Listening without fixing | how to listen without trying to fix | essay | Relating to someone's struggle without rushing to solutions | — | drafting |
+| R02 | The best version of a difficult person | how to deal with difficult people with kindness | essay | Seeing someone hard to love through the question | — | published |
+| R03 | "What was the best part of your week?" | good questions to ask at dinner | activity | One question that changes dinner conversations | — | published |
+| R04 | Listening without fixing | how to listen without trying to fix | essay | Relating to someone's struggle without rushing to solutions | — | published |
 | R05 | What my kids taught me about expecting good | teaching kids optimism | story | Children as natural askers of the question | your story | idea |
-| R06 | Disagreeing at the dinner table | how to talk with family you disagree with | essay | Staying at the table with people who see things differently | — | drafting |
+| R06 | Disagreeing at the dinner table | how to talk with family you disagree with | essay | Staying at the table with people who see things differently | — | published |
 | R07 | Marriage and the question | how to see the best in your spouse | essay | Asking it about a spouse or partner on an ordinary day | your story | idea |
 | R08 | Asked & answered, episode 1 | (video — no search target) | video | One person answers the question about a real moment in their life | a guest + filming | planned |
 
@@ -39,28 +39,28 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | ID | Working title | Target search | Format | Angle | Needs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | G01 | Twelve neighbors, one long table | how to host a neighborhood dinner | story | A block dinner from first text to last dish | a real dinner | planned |
-| G02 | The house will never be clean enough | hosting when your house is messy | essay | Hosting before you feel ready | — | drafting |
-| G03 | One pot, open door | easy dinner party ideas | essay | The simplest possible gathering, step by step | — | drafting |
+| G02 | The house will never be clean enough | hosting when your house is messy | essay | Hosting before you feel ready | — | published |
+| G03 | One pot, open door | easy dinner party ideas | essay | The simplest possible gathering, step by step | — | published |
 | G04 | A tradition worth stealing | family tradition ideas with friends | story | A reader's or friend's recurring gathering | a story | idea |
-| G05 | The first text | how to invite friends over text | essay | How to word an invitation so people actually come (ties to Host) | — | drafting |
+| G05 | The first text | how to invite friends over text | essay | How to word an invitation so people actually come (ties to Host) | — | published |
 | G06 | What made that night the best night | what makes a dinner party memorable | essay | Breaking down a memorable evening: it was never the food | your story | idea |
-| G07 | Hosting when life is hard | how to gather people when you're going through a hard time | essay | Gathering during grief, illness or a rough season | — | drafting |
+| G07 | Hosting when life is hard | how to gather people when you're going through a hard time | essay | Gathering during grief, illness or a rough season | — | published |
 | G08 | Porch supper, filmed | (video — no search target) | video | A real gathering from setup to the last guest leaving | filming | planned |
 | G09 | Holiday gatherings without the dread | how to enjoy family holidays without stress | essay | Asking the question before family holidays (seasonal: Nov–Dec) | — | idea |
-| G10 | Host a porch night | porch party ideas | activity | Step-by-step plan for a recurring porch night with neighbors | — | drafting |
+| G10 | Host a porch night | porch party ideas | activity | Step-by-step plan for a recurring porch night with neighbors | — | published |
 
 ## Build up
 
 | ID | Working title | Target search | Format | Angle | Needs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | B01 | The sentence I still remember | words of encouragement that changed my life | story | Something someone said to you that changed your direction | your story | planned |
-| B02 | Say it out loud | how to encourage someone | essay | Why we think kind things and don't say them, and how to start | — | drafting |
+| B02 | Say it out loud | how to encourage someone | essay | Why we think kind things and don't say them, and how to start | — | published |
 | B03 | Cheering from the bleachers | how to support a friend | story | Showing up for someone's big moment | your story | idea |
 | B04 | What I wish I'd told them | things to tell someone you admire | essay | Encouragement left unsaid, and saying it now | — | idea |
-| B05 | Celebrating small wins | how to celebrate small wins | essay | Making a big deal of small good news with the people around you | — | drafting |
-| B06 | Coaching kids with the question | how to encourage kids before a game | essay | Asking "what's the best thing that could happen?" before a game, test or recital | your story | drafting |
-| B07 | Thank-you notes, revived | how to write a thank-you note | essay | A specific note to one person a week | — | drafting |
-| B08 | The best thing jar | family gratitude jar | activity | Family jar for collecting the year's best things | — | drafting |
+| B05 | Celebrating small wins | how to celebrate small wins | essay | Making a big deal of small good news with the people around you | — | published |
+| B06 | Coaching kids with the question | how to encourage kids before a game | essay | Asking "what's the best thing that could happen?" before a game, test or recital | your story | published |
+| B07 | Thank-you notes, revived | how to write a thank-you note | essay | A specific note to one person a week | — | published |
+| B08 | The best thing jar | family gratitude jar | activity | Family jar for collecting the year's best things | — | published |
 
 ## Big pieces (cornerstone)
 
@@ -69,8 +69,8 @@ These explain the whole idea. Write them first — everything else links back to
 | ID | Working title | Target search | Format | Angle | Needs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | X01 | The morning I stopped rehearsing the worst | how to stop thinking about the worst case scenario | essay | Origin story: why this question, why now | your story (sample draft exists) | drafting |
-| X02 | What is the best thing that could happen? | what is the best thing that could happen | essay | The manifesto: what the question is and isn't | — | drafting |
-| X03 | How to ask the question (and when) | how to be more hopeful | essay | A practical guide: mornings, before conversations, before gatherings | — | drafting |
+| X02 | What is the best thing that could happen? | what is the best thing that could happen | essay | The manifesto: what the question is and isn't | — | published |
+| X03 | How to ask the question (and when) | how to be more hopeful | essay | A practical guide: mornings, before conversations, before gatherings | — | published |
 | X04 | Why we built Gather | photo sharing app for friends | essay | The story behind the app | — | idea |
 
 ## Inbox

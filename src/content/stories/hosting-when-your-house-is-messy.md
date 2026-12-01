@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/hosting-when-your-house-is-messy.png
 coverAlt: Line drawing of an overflowing laundry basket next to an open front door with a coral welcome mat
 tryIt: Invite one person over this week before you clean anything. Then do the 20-minute reset an hour before they arrive.
-draft: true
+draft: false
 ---
 
 There's a conversation that happens in a lot of heads. You think it would be nice to have people over. Then you look around. The pile on the counter. The toys in the hallway. The couch that's seen better days. The bathroom that would need a real scrub. Maybe next month, you think. When things settle down.

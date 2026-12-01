@@ -11,7 +11,7 @@ cover: /images/covers/how-to-be-more-hopeful-every-day.png
 coverAlt: Line drawing of a steaming cup of coffee with a small coral sun rising above it
 tryIt: Set a reminder for tomorrow morning that just says "best thing?" and answer it before you look at anything else.
 featured: true
-draft: true
+draft: false
 ---
 
 Figuring out how to be more hopeful sounds simple. Actually being more hopeful on a Tuesday afternoon, when the inbox is full and the group chat has gone quiet, is harder. Hope needs somewhere to stand. For us, that place is a single question: *what is the best thing that could happen?*

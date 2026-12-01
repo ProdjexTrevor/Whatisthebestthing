@@ -10,7 +10,7 @@ format: activity
 cover: /images/covers/30-day-best-thing-challenge.png
 coverAlt: Line drawing of a monthly calendar with the first days checked off and today circled in coral
 tryIt: Start with Day 1 today. Don't wait for the first of the month.
-draft: true
+draft: false
 ---
 
 Mindsets don't change because we decide they should. They change because we practice something small, over and over, until it becomes the way we see. This 30-day challenge for a better mindset is built on one practice: asking *what is the best thing that could happen?* — and then taking one step toward it.

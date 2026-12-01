@@ -10,7 +10,7 @@ format: activity
 cover: /images/covers/morning-journal-prompts.png
 coverAlt: Line drawing of an open notebook and pencil in front of a coral sun rising
 tryIt: Tomorrow morning, before you open your phone, answer one prompt from this list in a single sentence.
-draft: true
+draft: false
 ---
 
 For a lot of us, the first thing that happens in the morning is a flood of other people's urgency. Headlines, emails, notifications, a list of everything that could go wrong today. By the time we're dressed, our minds have already been pointed at the worst.

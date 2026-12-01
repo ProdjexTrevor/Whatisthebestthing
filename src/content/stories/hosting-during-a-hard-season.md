@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/hosting-during-a-hard-season.png
 coverAlt: Line drawing of a rainy window with a single candle glowing warmly on the windowsill
 tryIt: Text one person you trust and say, honestly, "It's been a hard season. Would you come sit with me this week?"
-draft: true
+draft: false
 ---
 
 When life gets heavy, one of the first things to go is having people over. It makes sense. You're tired. The house is a mess. You don't have the energy to cook, and you definitely don't have the energy to pretend you're fine.

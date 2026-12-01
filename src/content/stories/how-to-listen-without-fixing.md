@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/how-to-listen-without-fixing.png
 coverAlt: Line drawing of two teacups side by side whose steam rises and meets at a small coral sun
 tryIt: The next time someone shares a problem, ask "Do you want ideas, or do you want me to just listen?" — and do what they say.
-draft: true
+draft: false
 ---
 
 A friend starts telling you about a hard week. Before they've finished the second sentence, your mind is already working. You know someone who went through the same thing. You have three ideas. You've found the solution. So you say it.

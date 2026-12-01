@@ -10,7 +10,7 @@ format: activity
 cover: /images/covers/how-to-invite-friends-over-text.png
 coverAlt: Line drawing of a phone showing a text conversation with coral and yellow message bubbles and a small sun
 tryIt: Choose one example below, change the details, and send it to one person before you talk yourself out of it.
-draft: true
+draft: false
 ---
 
 You've decided to have people over. You open your messages, start typing, and freeze. Is this too casual? Too formal? What if they're busy? What if nobody answers?

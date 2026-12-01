@@ -10,7 +10,7 @@ format: essay
 cover: /images/covers/how-to-encourage-kids-before-a-game.png
 coverAlt: Line drawing of a soccer ball in front of a goal with a coral sun in the sky
 tryIt: Before your child's next game, test or performance, ask them "What's the best thing that could happen today?" and listen to the answer.
-draft: true
+draft: false
 ---
 
 It's the car ride to the tournament. Or the morning of the spelling test. Or the hallway outside the recital room. Your kid is quiet, fidgeting, staring out the window. And you want to say exactly the right thing.
