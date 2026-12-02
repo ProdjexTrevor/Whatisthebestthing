@@ -309,6 +309,29 @@ ART['the-morning-i-stopped-rehearsing-the-worst'] = ('sand', f'''
 {rays(800, 470, 190, 215, 12, 0, CORAL, 5, only_top=True)}
 ''', 'Line drawing of an old-fashioned alarm clock with coral bells, set against a rising sun')
 
+
+# Types of game players — a die, a trivia card, a pawn and a party hat
+ART['types-of-game-players'] = ('sage', f'''
+{sun(1180, 250, 34)}
+<g transform="rotate(-12 520 560)">
+<rect x="440" y="480" width="160" height="160" rx="28" fill="{PAPER}"/>
+<rect x="440" y="480" width="160" height="160" rx="28" {L}/>
+<circle cx="480" cy="520" r="12" fill="{INK}"/><circle cx="520" cy="560" r="12" fill="{CORAL}"/><circle cx="560" cy="600" r="12" fill="{INK}"/>
+</g>
+<g transform="rotate(6 760 460)">
+<rect x="680" y="330" width="170" height="240" rx="16" fill="{SUN}"/>
+<rect x="680" y="330" width="170" height="240" rx="16" {L}/>
+<path d="M738 420 a28 28 0 1 1 42 24 c-10 6-14 12-14 24" {L}/>
+<circle cx="766" cy="500" r="7" fill="{INK}"/>
+</g>
+<path d="M930 690 h150 M948 690 c0-40 20-60 40-80 c-22-6-26-40 0-48 a32 32 0 1 1 30 0 c26 8 22 42 0 48 c20 20 40 40 40 80" fill="{PAPER}"/>
+<path d="M930 690 h150 M948 690 c0-40 20-60 40-80 c-22-6-26-40 0-48 a32 32 0 1 1 30 0 c26 8 22 42 0 48 c20 20 40 40 40 80" {L}/>
+<path d="M1110 520 L1190 380 L1240 530 z" fill="{CORAL}"/>
+<path d="M1110 520 L1190 380 L1240 530 z" {L}/>
+<circle cx="1190" cy="372" r="14" fill="{SUN}" stroke="{INK}" stroke-width="5"/>
+{horizon(705, 300, 1300)}
+''', 'Line drawing of a game night: a die, a yellow question card, a game pawn and a coral party hat')
+
 def svg(slug):
     bg, body, _ = ART[slug]
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'

@@ -33,6 +33,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | R06 | Disagreeing at the dinner table | how to talk with family you disagree with | essay | Staying at the table with people who see things differently | — | published |
 | R07 | Marriage and the question | how to see the best in your spouse | essay | Asking it about a spouse or partner on an ordinary day | your story | idea |
 | R08 | Asked & answered, episode 1 | (video — no search target) | video | One person answers the question about a real moment in their life | a guest + filming | planned |
+| R09 | What your favorite game says about you | types of game players | essay | Five player types — luck, trivia, strategy, social, silly — as a generous way to see people | — | drafting |
 
 ## Gather
 
@@ -72,6 +73,37 @@ These explain the whole idea. Write them first — everything else links back to
 | X02 | What is the best thing that could happen? | what is the best thing that could happen | essay | The manifesto: what the question is and isn't | — | published |
 | X03 | How to ask the question (and when) | how to be more hopeful | essay | A practical guide: mornings, before conversations, before gatherings | — | published |
 | X04 | Why we built Gather | photo sharing app for friends | essay | The story behind the app | — | idea |
+
+## On the burner
+
+Bigger ideas to keep developing. Not ready to draft — add notes as they come.
+
+### Life through a side-scroller
+*Owner's idea, Dec 1, 2026.* Look at how people move through life the way players move through a
+side-scrolling platform game (think Mario):
+- **Speedrunners** — get to the end as fast as possible; efficiency, momentum.
+- **Learners** — play to understand how it all works; replay to master it.
+- **Action takers** — jump first, figure it out on the way.
+- **Repeaters** — love the same level again and again; comfort, ritual, tradition.
+- **Collectors** — every coin, every secret; they explore every corner.
+- **…and more to name** — explorers? helpers who play co-op? people who replay to find a different path?
+
+Possible angles: what is the best thing that could happen for each kind of player? What does each
+one miss, and what can they learn from the others? How does each one show up at a gathering?
+
+### Connecting the "player" ideas
+Three ways of sorting people are now in the brain. They could become one connected series:
+1. **Game types** (R09): luck, trivia, strategy, social, silly — *how we like to play together*.
+2. **Hosting styles** (the Host quiz): Table Setter, Game Night Captain, Open Door, Club Founder,
+   Connector, Celebration Maker — *how we like to gather*.
+3. **Side-scroller players** (above): speedrunner, learner, action taker, repeater, collector — *how we move through life*.
+
+Ideas for tying them together:
+- A **"What kind of player are you?" quiz** built like the Host quiz, with results that link to all three.
+- A **series** ("How we play") where each piece covers one lens and links to the others.
+- Use game types to **suggest games** inside Host quiz results (e.g. Game Night Captains + silly players → drawing and acting games).
+- Pair each side-scroller player with a **"best thing that could happen" prompt** for daily questions.
+- Gather app: let people tag the moments they share by kind of fun (lucky break, new thing learned, plan came together, laughed together, got silly).
 
 ## Inbox
 
