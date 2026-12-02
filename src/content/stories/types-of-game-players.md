@@ -4,14 +4,14 @@ dek: Luck, trivia, strategy, social or just plain silly. The game someone reache
 keyword: what your favorite game says about you
 seoTitle: What your favorite game says about your personality
 description: 'Luck, trivia, strategy, social or silly: what your favorite kind of game says about you — how you handle life, show love, and what you need from others.'
-date: 2026-12-08
+date: 2026-12-02
 topic: relate
 format: essay
 cover: /images/covers/types-of-game-players.png
 coverAlt: Line drawing of a game night with a die, a yellow question card, a game pawn and a coral party hat
 tryIt: Think of one person you love who plays differently than you do. This week, tell them one thing their way of playing teaches you.
 featured: false
-draft: true
+draft: false
 ---
 
 Watch a group decide what to play and you'll learn more about them than an hour of small talk could tell you. One person reaches for the dice. One wants the box with the thickest rulebook. One asks if there's a game "where we just talk." And one is already acting something out before anyone has agreed to anything.

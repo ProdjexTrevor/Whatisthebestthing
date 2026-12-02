@@ -33,7 +33,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | R06 | Disagreeing at the dinner table | how to talk with family you disagree with | essay | Staying at the table with people who see things differently | — | published |
 | R07 | Marriage and the question | how to see the best in your spouse | essay | Asking it about a spouse or partner on an ordinary day | your story | idea |
 | R08 | Asked & answered, episode 1 | (video — no search target) | video | One person answers the question about a real moment in their life | a guest + filming | planned |
-| R09 | What your favorite game says about you | what your favorite game says about you | essay | Social commentary: five kinds of players (luck, trivia, strategy, social, silly) as a lens on how people handle uncertainty, show love and misread each other | — | drafting |
+| R09 | What your favorite game says about you | what your favorite game says about you | essay | Social commentary: five kinds of players (luck, trivia, strategy, social, silly) as a lens on how people handle uncertainty, show love and misread each other | — | published |
 
 ## Gather
 
