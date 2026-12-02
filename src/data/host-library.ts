@@ -7,7 +7,9 @@
 export type HostType = 'table' | 'game' | 'open' | 'club' | 'connector' | 'celebrate';
 export type Mood = 'cozy' | 'lively' | 'outdoors' | 'kids' | 'quick';
 export type Size = 'small' | 'medium' | 'large' | 'xl'; // 2–4, 5–10, 11–20, 20+
-export type Setting = 'indoor' | 'outdoor' | 'either' | 'away'; // away = park, church, clubhouse…
+export type Setting = 'indoor' | 'outdoor' | 'either' | 'away'; // indoor/outdoor/either = at your place · away = out and about
+export type Path = 'home' | 'out'; // In my space vs Out and about (the first step on the Host page)
+export type Venue = 'outdoors' | 'restaurant' | 'activity' | 'community' | 'event'; // for out-and-about ideas
 export type Kids = 'no' | 'welcome' | 'centered';
 export type Food = 'host' | 'share' | 'potluck' | 'order' | 'light';
 // host = you make it all · share = you make the main thing, others add · potluck = everyone brings
@@ -28,7 +30,11 @@ export type HostIdea = {
   food: Food;
   recurring: boolean; // works well as a club or tradition
   prep: Prep;
+  venue?: Venue; // out-and-about ideas only: what kind of place
 };
+
+/** Which path an idea belongs to: anything `away` is out and about; everything else is at home. */
+export const pathOf = (i: HostIdea): Path => (i.setting === 'away' ? 'out' : 'home');
 
 export const library: HostIdea[] = [
   {
@@ -169,7 +175,7 @@ export const library: HostIdea[] = [
     what: 'Meet at the same corner every week, walk for 45 minutes, and talk. End with coffee if anyone’s free.',
     serve: 'Coffee afterward — optional.',
     text: 'Starting a Saturday morning walk — 8am at the park entrance, 45 minutes, any pace. Want to join?',
-    types: ['club', 'open'], moods: ['outdoors', 'quick'], sizes: ['small', 'medium'], setting: 'away', kids: 'welcome', food: 'light', recurring: true, prep: 'quick',
+    types: ['club', 'open'], moods: ['outdoors', 'quick'], sizes: ['small', 'medium'], setting: 'away', venue: 'outdoors', kids: 'welcome', food: 'light', recurring: true, prep: 'quick',
   },
   {
     id: 'cook-together', title: 'Make-it-together night',
@@ -190,7 +196,7 @@ export const library: HostIdea[] = [
     what: 'Claim a spot with blankets, everyone brings something to share, and kids run between families.',
     serve: 'Potluck picnic — sandwiches, fruit, cookies.',
     text: 'Picnic at the park Sunday at noon! Bring a blanket and something to share. Kids very welcome.',
-    types: ['connector', 'open'], moods: ['outdoors', 'kids'], sizes: ['medium', 'large', 'xl'], setting: 'away', kids: 'centered', food: 'potluck', recurring: false, prep: 'quick',
+    types: ['connector', 'open'], moods: ['outdoors', 'kids'], sizes: ['medium', 'large', 'xl'], setting: 'away', venue: 'outdoors', kids: 'centered', food: 'potluck', recurring: false, prep: 'quick',
   },
   {
     id: 'yard-games', title: 'Front-yard games & lemonade',
@@ -262,25 +268,144 @@ export const library: HostIdea[] = [
     text: 'Cookie exchange at ours on the 15th! Bake 3 dozen of one kind and leave with a box of everyone’s.',
     types: ['connector', 'celebrate'], moods: ['cozy', 'kids'], sizes: ['medium', 'large'], setting: 'indoor', kids: 'welcome', food: 'potluck', recurring: true, prep: 'afternoon',
   },
+  // ---------- Out and about ----------
+  {
+    id: 'coffee-walk', title: 'Coffee and a long walk',
+    what: 'Grab coffees to go and walk somewhere pretty. Side by side is often easier than face to face for real conversation.',
+    serve: 'Whatever the coffee shop has. Everyone gets their own.',
+    text: 'Coffee and a walk Saturday morning? Meet at [coffee shop] at 9 — I’ve missed talking with you.',
+    types: ['club', 'open'], moods: ['quick', 'outdoors'], sizes: ['small'], setting: 'away', venue: 'outdoors', kids: 'welcome', food: 'order', recurring: true, prep: 'quick',
+  },
+  {
+    id: 'hike-breakfast', title: 'Sunrise hike, then breakfast',
+    what: 'Start early on an easy trail, catch the sunrise, then go somewhere warm for pancakes.',
+    serve: 'Breakfast at a diner afterward — everyone orders their own.',
+    text: 'Sunrise hike Saturday, then breakfast? Meet at the [trailhead] at 6:30. Easy trail, big pancakes after.',
+    types: ['club', 'game'], moods: ['outdoors'], sizes: ['small', 'medium'], setting: 'away', venue: 'outdoors', kids: 'welcome', food: 'order', recurring: true, prep: 'quick',
+  },
+  {
+    id: 'restaurant-long-table', title: 'Long table at a local restaurant',
+    what: 'Call ahead for one long table so nobody’s split up. Everyone orders their own; you just bring the people together.',
+    serve: 'Family-style plates to share, if the restaurant does them.',
+    text: 'I booked a long table at [restaurant] Friday at 7 — come eat with a bunch of us! Everyone orders their own.',
+    types: ['table', 'celebrate'], moods: ['lively', 'cozy'], sizes: ['medium', 'large'], setting: 'away', venue: 'restaurant', kids: 'no', food: 'order', recurring: false, prep: 'afternoon',
+  },
+  {
+    id: 'brunch-out', title: 'Brunch out',
+    what: 'A slow late-morning brunch somewhere with good coffee. Start with a toast to one good thing from the week.',
+    serve: 'Whatever’s on the menu. Pancakes for the table are a strong move.',
+    text: 'Brunch Sunday at [café], 10:30? My treat on the coffee.',
+    types: ['table', 'celebrate'], moods: ['cozy', 'quick'], sizes: ['small', 'medium'], setting: 'away', venue: 'restaurant', kids: 'welcome', food: 'order', recurring: false, prep: 'quick',
+  },
+  {
+    id: 'restaurant-club', title: 'New-restaurant club',
+    what: 'Once a month, the group tries a restaurant none of you have been to. Whoever picked it gets to order dessert for the table.',
+    serve: 'Something new every month.',
+    text: 'Want to start a new-restaurant club? Once a month, somewhere none of us have tried. I’ll pick the first one.',
+    types: ['club', 'table'], moods: ['lively'], sizes: ['small', 'medium'], setting: 'away', venue: 'restaurant', kids: 'no', food: 'order', recurring: true, prep: 'quick',
+  },
+  {
+    id: 'cafe-game-night', title: 'Game night at a café',
+    what: 'Bring a deck of cards or a small game to a café or game shop with big tables. No hosting, no cleanup.',
+    serve: 'Drinks and snacks from the café.',
+    text: 'Game night at [café] Thursday at 7? Bring a game, I’ll bring cards. No cleanup required.',
+    types: ['game', 'club'], moods: ['lively', 'quick'], sizes: ['small', 'medium'], setting: 'away', venue: 'restaurant', kids: 'no', food: 'order', recurring: true, prep: 'quick',
+  },
+  {
+    id: 'bowling-night', title: 'Bowling night',
+    what: 'Two lanes, silly team names and a trophy from the dollar store for the winners.',
+    serve: 'Fries and pizza from the snack bar.',
+    text: 'Bowling Friday at 7! Team names required. The trophy is ugly and you will want it.',
+    types: ['game', 'celebrate'], moods: ['lively', 'kids'], sizes: ['medium', 'large'], setting: 'away', venue: 'activity', kids: 'welcome', food: 'order', recurring: true, prep: 'quick',
+  },
+  {
+    id: 'mini-golf', title: 'Mini golf showdown',
+    what: 'Eighteen holes, one scorecard, and ice cream afterward for everybody — winners and losers alike.',
+    serve: 'Ice cream after.',
+    text: 'Mini golf Saturday afternoon? Loser buys nothing, everyone gets ice cream after. Bring the kids.',
+    types: ['game'], moods: ['lively', 'kids'], sizes: ['small', 'medium'], setting: 'away', venue: 'activity', kids: 'centered', food: 'light', recurring: false, prep: 'quick',
+  },
+  {
+    id: 'class-together', title: 'Take a class together',
+    what: 'Pottery, cooking, dance, painting — sign up for a one-night class as a group. Learning something new together is a fast way to get close.',
+    serve: 'Dinner or drinks nearby afterward.',
+    text: 'Want to take a [pottery] class with me on the 15th? It’s one night, no experience needed. I’ll send the link.',
+    types: ['club', 'game'], moods: ['lively', 'cozy'], sizes: ['small', 'medium'], setting: 'away', venue: 'activity', kids: 'no', food: 'light', recurring: false, prep: 'afternoon',
+  },
+  {
+    id: 'skating-cocoa', title: 'Skating and cocoa',
+    what: 'An hour at the ice rink or roller rink, lots of falling down, then hot cocoa to warm up.',
+    serve: 'Hot cocoa and something sweet.',
+    text: 'Skating Sunday at 2, then cocoa! Kids and wobbly grown-ups very welcome.',
+    types: ['game', 'celebrate'], moods: ['kids', 'cozy'], sizes: ['medium', 'large'], setting: 'away', venue: 'activity', kids: 'centered', food: 'light', recurring: false, prep: 'quick',
+  },
+  {
+    id: 'farmers-market', title: 'Farmers market morning',
+    what: 'Meet at the market, wander, sample everything, and each pick one thing to share on a bench before you go.',
+    serve: 'Whatever looks good at the stalls.',
+    text: 'Farmers market Saturday at 9? Let’s each find one thing to share.',
+    types: ['open', 'club'], moods: ['outdoors', 'cozy'], sizes: ['small', 'medium'], setting: 'away', venue: 'event', kids: 'welcome', food: 'order', recurring: true, prep: 'quick',
+  },
+  {
+    id: 'concert-park', title: 'Concert in the park',
+    what: 'Find a free outdoor concert, spread out blankets, and bring a picnic to share.',
+    serve: 'A picnic — everyone brings something.',
+    text: 'Free concert in [park] Friday at 7! Bring a blanket and something to share. We’ll save a spot.',
+    types: ['open', 'celebrate'], moods: ['outdoors', 'lively'], sizes: ['medium', 'large', 'xl'], setting: 'away', venue: 'event', kids: 'welcome', food: 'potluck', recurring: false, prep: 'quick',
+  },
+  {
+    id: 'food-truck-crawl', title: 'Food truck crawl',
+    what: 'Find where the food trucks gather and share one thing from each. Vote on the winner at the end.',
+    serve: 'A little of everything.',
+    text: 'Food truck crawl Saturday at 6 — we share everything and vote on a winner. In?',
+    types: ['game', 'open'], moods: ['lively', 'quick'], sizes: ['small', 'medium', 'large'], setting: 'away', venue: 'event', kids: 'welcome', food: 'order', recurring: false, prep: 'quick',
+  },
+  {
+    id: 'volunteer-together', title: 'Volunteer together',
+    what: 'Sign the group up for a shift at a food pantry, a park cleanup or a community build. Grab a meal together afterward.',
+    serve: 'A meal or coffee after the shift.',
+    text: 'Want to volunteer together on the 20th? It’s a [food pantry] shift, 9–12, then lunch on me.',
+    types: ['connector', 'club'], moods: ['kids'], sizes: ['medium', 'large'], setting: 'away', venue: 'community', kids: 'welcome', food: 'light', recurring: true, prep: 'afternoon',
+  },
+  {
+    id: 'community-potluck', title: 'Community room potluck',
+    what: 'Borrow the fellowship hall, library room or clubhouse and invite everyone. Tables, nametags and a dish from every family.',
+    serve: 'Potluck — you provide plates, drinks and nametags.',
+    text: 'Potluck at [community room] Sunday at 5! Bring a dish and anyone who’d like to come.',
+    types: ['connector', 'celebrate'], moods: ['cozy', 'kids'], sizes: ['large', 'xl'], setting: 'away', venue: 'community', kids: 'welcome', food: 'potluck', recurring: true, prep: 'afternoon',
+  },
+  {
+    id: 'lake-day', title: 'Lake day',
+    what: 'Claim a spot by the water, bring chairs and a cooler, and let the afternoon go long.',
+    serve: 'A cooler of drinks, sandwiches and watermelon — everyone brings something.',
+    text: 'Lake day Saturday! We’ll be at [spot] from noon on. Bring chairs, sunscreen and something for the cooler.',
+    types: ['open', 'connector'], moods: ['outdoors', 'kids'], sizes: ['medium', 'large'], setting: 'away', venue: 'outdoors', kids: 'centered', food: 'potluck', recurring: false, prep: 'afternoon',
+  },
 ];
 
-// Twists the "Surprise me" generator adds to an idea.
-export const twists: string[] = [
-  'Ask every guest to bring the best thing that happened to them this month.',
-  'Phones go in a basket by the door until dessert.',
-  'Hand-write a name card for each guest with one thing you appreciate about them.',
-  'Invite one person nobody else knows yet.',
-  'Candlelight only — turn off the overhead lights.',
-  'Everyone teaches the group something in five minutes or less.',
-  'End with a toast to someone who isn’t in the room.',
-  'Start a guest book and ask everyone to answer one question in it.',
-  'Pick a decade, and play only music from it.',
-  'Everyone brings one photo from the best year of their life.',
-  'Breakfast foods only, whatever time it is.',
-  'Go around and finish the sentence: “The best thing that could happen this year is…”',
-  'Leave the porch light on and let neighbors drop in.',
-  'Each guest brings one ingredient, and you build dinner together.',
-  'Play one round of “best thing, hard thing” — everyone shares one of each.',
+// Twists the generator adds. `path` limits a twist to home or out-and-about; none = both.
+export const twists: { text: string; path?: 'home' | 'out' }[] = [
+  { text: 'Ask every guest to bring the best thing that happened to them this month.' },
+  { text: 'Phones go in a basket by the door until dessert.', path: 'home' },
+  { text: 'Hand-write a name card for each guest with one thing you appreciate about them.' },
+  { text: 'Invite one person nobody else knows yet.' },
+  { text: 'Candlelight only — turn off the overhead lights.', path: 'home' },
+  { text: 'Everyone teaches the group something in five minutes or less.' },
+  { text: 'End with a toast to someone who isn’t in the room.' },
+  { text: 'Start a guest book and ask everyone to answer one question in it.', path: 'home' },
+  { text: 'Pick a decade, and play only music from it.', path: 'home' },
+  { text: 'Everyone brings one photo from the best year of their life.' },
+  { text: 'Breakfast foods only, whatever time it is.', path: 'home' },
+  { text: 'Go around and finish the sentence: “The best thing that could happen this year is…”' },
+  { text: 'Leave the porch light on and let neighbors drop in.', path: 'home' },
+  { text: 'Each guest brings one ingredient, and you build dinner together.', path: 'home' },
+  { text: 'Play one round of “best thing, hard thing” — everyone shares one of each.' },
+  { text: 'Phones away until the check comes.', path: 'out' },
+  { text: 'Winner picks where you go next time.', path: 'out' },
+  { text: 'End somewhere new for dessert.', path: 'out' },
+  { text: 'Take one group photo the moment everyone arrives.', path: 'out' },
+  { text: 'Make it a standing date: same place, same time next month.', path: 'out' },
+  { text: 'Everyone brings a friend nobody else has met yet.', path: 'out' },
 ];
 
 // Questions the generator suggests for the table.

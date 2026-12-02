@@ -1,14 +1,32 @@
 # The Host page: quiz, scoring and idea library
 
-The Host page (`/host/`) has three ways in:
+The Host page (`/host/`) starts with **Step 1 · Where are you gathering?**
+
+- **In my space** — home, yard, porch or apartment
+- **Out and about** — a park, restaurant, class or event
+
+That choice steers everything below it. Then **Step 2** offers:
 
 | Mode | What it does |
 | --- | --- |
-| **Take the hosting quiz** | 17 questions (3 of them 1–5 scales) → your hosting style, your mix, and gatherings matched to your answers |
+| **Take the hosting quiz** | 17 questions at home, 15 out and about (3 are 1–5 scales) → your hosting style, your mix, and gatherings matched to your answers |
 | **Quick idea** | Pick a mood and group size → one idea at a time |
-| **Surprise me** | A random gathering + a random twist + a question for the table. After someone takes the quiz, it leans toward their style. |
+| **Surprise me** | A random gathering + a twist + a question for the table. After the quiz, it leans toward your style. |
+| **Night out in KC** *(out and about only)* | Pick a budget and day or night → a unique place to eat paired with something to do. See [kc-night-out.md](kc-night-out.md). |
 
-Direct links: `/host/#quiz` and `/host/#surprise` open straight to those modes.
+Direct links: `/host/#quiz`, `/host/#surprise`, `/host/#out` (opens on Out and about) and `/host/#kc`.
+
+## Home vs out and about
+
+- **Ideas:** an idea with `setting: 'away'` is out and about; everything else is at home. Each
+  path only ever shows its own ideas.
+- **Quiz questions:** a question with `path: 'home'` or `path: 'out'` only appears on that path.
+  At home: who's bringing what, your space, cooking, indoors or outdoors. Out and about: how food
+  and costs work, and what kind of place (park, restaurant, activity, community space, event).
+- **Twists:** a twist with a `path` only appears on that path (for example "Candlelight only" is
+  home-only; "Phones away until the check comes" is out-only).
+- **Venue:** out-and-about ideas carry a `venue` (outdoors, restaurant, activity, community,
+  event); the quiz gives +2 to ideas matching the kind of place you picked.
 
 All three draw from one idea library: `src/data/host-library.ts`. The quiz lives in
 `src/data/host-quiz.ts`.
@@ -39,8 +57,9 @@ favors Game Night Captain and Celebration Maker.
 **3. Scores are balanced before picking a winner.**
 Some styles show up in more answers than others, so raw points would unfairly favor them. Each
 style's total is compared with what a random set of answers would score for that style (a
-z-score). The style you lean toward most *compared with everyone else* wins. With the current
-questions, random answers land on each style 15–19% of the time — evenly spread.
+z-score). The style you lean toward most *compared with everyone else* wins. The balance is
+calculated separately for each path. With the current questions, random answers land on each
+style 15–19% of the time on both paths — evenly spread.
 
 **4. "Your mix"** shows how your answers split across all six styles (they add up to 100%).
 **"With a streak of…"** names your second style.
@@ -53,7 +72,7 @@ questions, random answers land on each style 15–19% of the time — evenly spr
 | Idea also fits your second style | +1.5 |
 | Group size matches / doesn't | +1.5 / −1.5 |
 | You want outdoors and it's outdoors | +1 |
-| You're hosting somewhere else and it's "away" | +1.5 |
+| Out and about: same kind of place (venue) | +2 |
 | Small space and it needs a yard | −1 |
 | Built around kids and so is the idea | +1.5 |
 | No kids, but the idea is built around kids | −3 |
@@ -76,7 +95,8 @@ Each idea's tags:
 | `types` | table, game, open, club, connector, celebrate | Hosting styles it fits, strongest first |
 | `moods` | cozy, lively, outdoors, kids, quick | Which Quick-idea moods it appears under |
 | `sizes` | small (2–4), medium (5–10), large (11–20), xl (20+) | Group sizes it works for |
-| `setting` | indoor, outdoor, either, away | Where it happens (`away` = park, church, clubhouse) |
+| `setting` | indoor, outdoor, either, away | Where it happens (`away` = out and about) |
+| `venue` | outdoors, restaurant, activity, community, event | Out-and-about ideas only: what kind of place |
 | `kids` | no, welcome, centered | Kid-friendliness |
 | `food` | host, share, potluck, order, light | Who brings what |
 | `recurring` | true / false | Works as a club or tradition |

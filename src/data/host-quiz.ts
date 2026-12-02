@@ -1,7 +1,7 @@
 // The hosting quiz: questions, the six hosting styles, and the scoring rubric.
 // How scoring works is explained in brain/host-quiz.md.
 
-import type { HostType, Size, Setting, Kids, Food, Prep } from './host-library';
+import type { HostType, Size, Setting, Kids, Food, Prep, Path, Venue } from './host-library';
 
 export type HostStyle = {
   id: HostType;
@@ -81,15 +81,18 @@ export type ChoiceOption = {
   food?: Food;
   recurring?: boolean;
   prep?: Prep;
+  venue?: Venue;
 };
 
-export type ChoiceQuestion = { id: string; kind: 'choice'; prompt: string; help?: string; options: ChoiceOption[] };
+// `path` shows a question only for one answer to "Where are you gathering?" (none = both).
+export type ChoiceQuestion = { id: string; kind: 'choice'; prompt: string; help?: string; path?: Path; options: ChoiceOption[] };
 
 export type ScaleQuestion = {
   id: string;
   kind: 'scale';
   prompt: string;
   help?: string;
+  path?: Path;
   low: string; // label for 1
   high: string; // label for 5
   // Points per step: at 1 a style gets `low` × 4, at 5 it gets `high` × 4, in between is linear.
@@ -119,12 +122,21 @@ export const questions: Question[] = [
     ],
   },
   {
-    id: 'food', kind: 'choice', prompt: 'Who’s bringing what?',
+    id: 'food', kind: 'choice', prompt: 'Who’s bringing what?', path: 'home',
     options: [
       { label: 'I’m hosting everything', points: { table: 3, celebrate: 1 }, food: 'host' },
       { label: 'I’ll make the main thing; others fill in', points: { table: 1, connector: 1, game: 1 }, food: 'share' },
       { label: 'Everyone brings something — potluck', points: { connector: 3, club: 1 }, food: 'potluck' },
       { label: 'Order in or keep it to snacks', points: { game: 2, open: 2 }, food: 'light' },
+    ],
+  },
+  {
+    id: 'food-out', kind: 'choice', prompt: 'How will food and costs work?', path: 'out',
+    options: [
+      { label: 'Everyone covers their own', points: { open: 1, game: 1, club: 1 }, food: 'order' },
+      { label: 'I’m treating', points: { celebrate: 2, table: 2 }, food: 'host' },
+      { label: 'Bring-your-own picnic — everyone shares', points: { connector: 3, open: 1 }, food: 'potluck' },
+      { label: 'Snacks at most — food isn’t the point', points: { game: 2, club: 1 }, food: 'light' },
     ],
   },
   {
@@ -147,13 +159,22 @@ export const questions: Question[] = [
     ],
   },
   {
-    id: 'space', kind: 'choice', prompt: 'What kind of space do you have?',
+    id: 'space', kind: 'choice', prompt: 'What kind of space do you have?', path: 'home',
     options: [
       { label: 'A small apartment or tight space', points: { table: 1, game: 1 }, setting: 'small-space' },
       { label: 'An average home', points: { game: 1, club: 1 } },
       { label: 'A big kitchen or dining room', points: { table: 2, connector: 1 } },
       { label: 'A backyard, porch or patio', points: { open: 2, connector: 2 }, setting: 'outdoor' },
-      { label: 'Somewhere else — a park, church or clubhouse', points: { club: 2, connector: 1, celebrate: 1 }, setting: 'away' },
+    ],
+  },
+  {
+    id: 'place', kind: 'choice', prompt: 'What kind of place are you picturing?', path: 'out',
+    options: [
+      { label: 'A park, trail, lake or beach', points: { open: 2, connector: 1 }, venue: 'outdoors' },
+      { label: 'A restaurant or café', points: { table: 3 }, venue: 'restaurant' },
+      { label: 'An activity — bowling, mini golf, a class', points: { game: 3 }, venue: 'activity' },
+      { label: 'A community space — church, library, rec center', points: { connector: 2, club: 1 }, venue: 'community' },
+      { label: 'A local event — a market, concert or game', points: { celebrate: 2, open: 1 }, venue: 'event' },
     ],
   },
   {
@@ -172,7 +193,7 @@ export const questions: Question[] = [
     low_points: { table: 0.5 }, high_points: { connector: 0.75, open: 0.5 },
   },
   {
-    id: 'cooking', kind: 'choice', prompt: 'How do you feel about cooking for a group?',
+    id: 'cooking', kind: 'choice', prompt: 'How do you feel about cooking for a group?', path: 'home',
     options: [
       { label: 'I’d rather not', points: { game: 1, open: 1 } },
       { label: 'Simple stuff is fine', points: { connector: 1, open: 1, club: 1 } },
@@ -180,7 +201,7 @@ export const questions: Question[] = [
     ],
   },
   {
-    id: 'prep', kind: 'choice', prompt: 'How much time do you have to get ready?',
+    id: 'prep', kind: 'choice', prompt: 'How much time do you have to plan?',
     options: [
       { label: 'Under an hour', points: { open: 2, game: 1 }, prep: 'quick' },
       { label: 'An afternoon', points: { table: 2, connector: 1 }, prep: 'afternoon' },
@@ -221,7 +242,7 @@ export const questions: Question[] = [
     ],
   },
   {
-    id: 'outdoors', kind: 'choice', prompt: 'Indoors or outdoors?',
+    id: 'outdoors', kind: 'choice', prompt: 'Indoors or outdoors?', path: 'home',
     options: [
       { label: 'Indoors', points: { club: 1, game: 1 } },
       { label: 'Outdoors', points: { open: 2, connector: 1 }, setting: 'outdoor' },
