@@ -303,6 +303,7 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
 </Base>
 
 <script>
+  import { track } from '../lib/track';
   type Points = Record<string, number>;
   type Path = 'home' | 'out';
   type Idea = {
@@ -332,10 +333,11 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
   let mode = 'quick';
   let lastStyle: string | null = null;
 
-  async function copy(text: string, btn: HTMLElement, label: string) {
+  async function copy(text: string, btn: HTMLElement, label: string, source: string) {
     try {
       await navigator.clipboard.writeText(text);
       btn.textContent = 'Copied';
+      track('copy_invite', { source, path });
     } catch {
       btn.textContent = 'Copy failed';
     }
@@ -357,7 +359,7 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
     showQuick();
     showMode(mode);
   }
-  $$('[data-path]').forEach((b) => b.addEventListener('click', () => setPath(b.dataset.path as Path)));
+  $$('[data-path]').forEach((b) => b.addEventListener('click', () => { setPath(b.dataset.path as Path); track('host_where', { path }); }));
 
   // ---------- step 2: modes ----------
   function showMode(m: string) {
@@ -370,6 +372,7 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
   $$('[data-mode]').forEach((b) =>
     b.addEventListener('click', () => {
       showMode(b.dataset.mode!);
+      track('host_mode', { mode: b.dataset.mode!, path });
       // On phones the mode cards stack, so bring the chosen panel into view.
       if (window.innerWidth < 760) $(`[data-panel="${b.dataset.mode}"]`).scrollIntoView({ block: 'start' });
     }),
@@ -401,7 +404,7 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
   $$('[data-size]').forEach((b) => b.addEventListener('click', () => { size = b.dataset.size!; n = 0; press('data-size', size); showQuick(); }));
   $('[data-next-idea]').addEventListener('click', () => { n += 1; showQuick(); });
   const qCopy = $('[data-copy]');
-  qCopy.addEventListener('click', () => copy(out('text').textContent ?? '', qCopy, 'Copy the text'));
+  qCopy.addEventListener('click', () => copy(out('text').textContent ?? '', qCopy, 'Copy the text', 'quick'));
 
   // ---------- surprise me ----------
   const scard = $('[data-surprise-card]');
@@ -418,9 +421,9 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
     sOut('question').textContent = pick(D.tableQuestions);
     sOut('text').textContent = idea.text;
   }
-  $('[data-shuffle]').addEventListener('click', surprise);
+  $('[data-shuffle]').addEventListener('click', () => { surprise(); track('surprise_spin', { path }); });
   const sCopy = $('[data-copy-s]');
-  sCopy.addEventListener('click', () => copy(sOut('text').textContent ?? '', sCopy, 'Copy the text'));
+  sCopy.addEventListener('click', () => copy(sOut('text').textContent ?? '', sCopy, 'Copy the text', 'surprise'));
 
   // ---------- night out in KC ----------
   let tier = 2, when: 'night' | 'day' = 'night';
@@ -499,12 +502,12 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
     }
     renderKC();
   }
-  $$('[data-tier]').forEach((b) => b.addEventListener('click', () => { tier = Number(b.dataset.tier); press('data-tier', String(tier)); spinKC(); }));
+  $$('[data-tier]').forEach((b) => b.addEventListener('click', () => { tier = Number(b.dataset.tier); press('data-tier', String(tier)); spinKC(); track('kc_spin', { tier, when }); }));
   $$('[data-when]').forEach((b) => b.addEventListener('click', () => { when = b.dataset.when as 'night' | 'day'; press('data-when', when); spinKC(); }));
-  $('[data-kc-spin]').addEventListener('click', spinKC);
-  $$('[data-kc-swap]').forEach((b) => b.addEventListener('click', () => swap(b.dataset.kcSwap as 'eat' | 'do')));
+  $('[data-kc-spin]').addEventListener('click', () => { spinKC(); track('kc_spin', { tier, when }); });
+  $$('[data-kc-swap]').forEach((b) => b.addEventListener('click', () => { swap(b.dataset.kcSwap as 'eat' | 'do'); track('kc_swap', { part: b.dataset.kcSwap!, tier, when }); }));
   const kCopy = $('[data-kc-copy]');
-  kCopy.addEventListener('click', () => copy(kOut('text').textContent ?? '', kCopy, 'Copy the text'));
+  kCopy.addEventListener('click', () => copy(kOut('text').textContent ?? '', kCopy, 'Copy the text', 'kc'));
 
   // ---------- quiz ----------
   const form = $('[data-quiz-form]') as HTMLFormElement;
@@ -616,7 +619,7 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
         idea.venue ? venueLabel[idea.venue] : idea.setting === 'outdoor' ? 'Outdoors at home' : 'At home',
       ].join(' · '));
       const btn = node.querySelector('[data-copy-idea]') as HTMLElement;
-      btn.addEventListener('click', () => copy(idea.text, btn, 'Copy the text'));
+      btn.addEventListener('click', () => copy(idea.text, btn, 'Copy the text', 'quiz'));
       grid.appendChild(node);
     });
     shown += 3;
@@ -649,6 +652,7 @@ const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US'
     const order = [...D.styles].sort((a, b) => zs[b.id] - zs[a.id]);
     const [top, second] = order;
     lastStyle = top.id;
+    track('quiz_complete', { style: top.id, second_style: second.id, path });
     const set = (k: string, v: string) => ($(`[data-r="${k}"]`).textContent = v);
     set('name', top.name);
     set('tagline', top.tagline);

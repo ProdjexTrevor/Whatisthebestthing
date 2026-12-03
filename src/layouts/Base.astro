@@ -37,6 +37,8 @@ const canonical = new URL(path, Astro.site).toString();
 const imageUrl = new URL(image, Astro.site).toString();
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// Analytics only runs on the live site, never while previewing locally.
+const gaId = import.meta.env.PROD ? site.gaMeasurementId : '';
 ---
 
 <!doctype html>
@@ -50,6 +52,17 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {gaId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', gaId);
+        </script>
+      </>
+    )}
     <link rel="alternate" type="application/rss+xml" title={site.title} href={new URL('rss.xml', Astro.site)} />
     <meta name="theme-color" content="#FBFAF7" />
 
@@ -114,7 +127,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       </div>
       <div class="wrap bottom">
         <span>© {new Date().getFullYear()} {site.name}</span>
-        <span><a href="/about/">About</a> · <a href="/rss.xml">RSS</a></span>
+        <span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS</a></span>
       </div>
     </footer>
   </body>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+// A plain-language starting point, not legal advice. Review it (ideally with someone who knows
+// privacy law) before relying on it, and update the date when anything changes.
+const updated = 'December 3, 2026';
+const analyticsOn = !!site.gaMeasurementId;
+---
+
+<Base title="Privacy" description="How What is the Best handles information when you visit the site.">
+  <section class="narrow head">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy, in plain words</h1>
+    <p class="updated">Last updated {updated}</p>
+  </section>
+
+  <div class="narrow prose privacy">
+    <p>We built this site to help people gather, not to collect information about them. Here's what happens when you visit.</p>
+
+    <h2>What we measure</h2>
+    <p>
+      {analyticsOn ? 'We use Google Analytics' : 'We may use Google Analytics'} to understand how people use the site — which pages are read, how
+      visitors find us, and which tools get used (for example, how many people finish the hosting quiz or spin a night out in
+      Kansas City). Google Analytics uses cookies and collects information like your approximate location, device, browser and the
+      pages you visit. We look at this information in aggregate; we don't use it to identify you.
+    </p>
+    <p>
+      You can learn how Google uses this information at
+      <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>,
+      and you can opt out with the
+      <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>.
+    </p>
+
+    <h2>What we don't do</h2>
+    <ul>
+      <li>We don't sell your information.</li>
+      <li>We don't ask you to create an account to use the site.</li>
+      <li>The hosting quiz and the idea generators run in your browser. We don't store your answers.</li>
+    </ul>
+
+    <h2>Email</h2>
+    <p>If you sign up for our email, we use your address only to send it. Every email has a link to unsubscribe.</p>
+
+    <h2>Links to other sites</h2>
+    <p>We link to restaurants, venues, articles and maps. Those sites have their own privacy practices.</p>
+
+    <h2>Questions</h2>
+    <p>If you have a question about privacy, <a href="/about/">get in touch</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 80px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .head h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 72px); line-height: 1; }
+  .updated { margin: 0; color: var(--muted); font-size: 15px; }
+  .privacy { padding-bottom: 96px; }
+  .privacy > p:first-of-type::first-letter { float: none; font: inherit; padding: 0; color: inherit; }
+</style>

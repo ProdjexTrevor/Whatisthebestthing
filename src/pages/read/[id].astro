@@ -106,7 +106,7 @@ const jsonLd = [
     <div class="narrow share">
       <span>Share this with someone you'd gather with</span>
       <button class="btn" type="button" data-copy-link>Copy link</button>
-      <a class="btn" href={`sms:?&body=${encodeURIComponent(d.title + ' ' + new URL(Astro.url.pathname, Astro.site))}`}>Send by text</a>
+      <a class="btn" data-share-sms href={`sms:?&body=${encodeURIComponent(d.title + ' ' + new URL(Astro.url.pathname, Astro.site))}`}>Send by text</a>
     </div>
   </article>
 
@@ -121,11 +121,16 @@ const jsonLd = [
 </Base>
 
 <script>
+  import { track } from '../../lib/track';
+  document.querySelectorAll<HTMLAnchorElement>('[data-share-sms]').forEach((a) =>
+    a.addEventListener('click', () => track('share', { method: 'sms', content_type: 'story', item_id: location.pathname })),
+  );
   document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(location.href);
         btn.textContent = 'Link copied';
+        track('share', { method: 'copy_link', content_type: 'story', item_id: location.pathname });
       } catch {
         btn.textContent = 'Copy failed';
       }

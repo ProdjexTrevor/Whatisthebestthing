@@ -13,6 +13,10 @@ export const site = {
   // The name of the email field your provider expects (often "email").
   signupFieldName: 'email',
 
+  // Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX). Leave empty to turn analytics off.
+  // See brain/analytics.md for what's tracked.
+  gaMeasurementId: '',
+
   nav: [
     { label: 'Read', href: '/read/' },
     { label: 'Watch', href: '/watch/' },
