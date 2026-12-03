@@ -19,7 +19,12 @@ Read, in this order:
 - **Never invent** personal stories, people, events, dialogue, quotes, statistics or studies.
   Use only what the owner provided or what's in `brain/sources.md` with a link.
   Where a true detail is needed and missing, write `[[YOU: what's needed]]`.
-- **Never set `draft: false`** or remove a draft flag unless the owner explicitly asks to publish.
+- **Publishing:** the owner set up scheduled publishing (Dec 3, 2026): three posts a week, Mon/Wed/Fri,
+  going live automatically on their `date`. A finished post for a calendar slot is saved with
+  `draft: false` and its future date — that *schedules* it. Never schedule a post that still has a
+  `[[YOU: …]]` gap, uses an unapproved story, or isn't on `brain/calendar.csv`; keep those `draft: true`.
+  Never set `draft: false` with today's or an earlier date (that publishes immediately) unless the
+  owner asks to publish now. To hold a scheduled post, set it back to `draft: true`.
 - **Never use a story about another person** whose story file says `permission: not yet`.
 - No emoji, no hashtags, no clickbait headlines. Sentence-case titles.
 - Every essay, story or activity has exactly one pull quote (a single `>` line) and a `tryIt`.
@@ -70,6 +75,14 @@ Follow `brain/07-seo.md`. In short:
 
 Run `npm run build` after adding or changing posts; fix any front-matter errors it reports.
 
+## Scheduled publishing
+
+`.github/workflows/scheduled-publish.yml` runs every morning at 5 a.m. Central. If a post is dated
+today, it logs it in `brain/publish-log.md` and pushes, which makes Vercel rebuild the site so the
+post appears. The site build hides posts dated after today (Kansas City time).
+
 ## Git
 
-Commit content changes with a short message like `Draft: The first text (G05)`. Push only when asked.
+Commit content changes with a short message like `Draft: The first text (G05)` or
+`Schedule: <title> (<date>)`. Pushing scheduled posts and calendar updates to `main` is part of the
+owner's standing setup; push other changes only when asked.

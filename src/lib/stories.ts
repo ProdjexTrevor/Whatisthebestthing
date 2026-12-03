@@ -2,9 +2,29 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Story = CollectionEntry<'stories'>;
 
-/** All published stories, newest first. Drafts show only while running `npm run dev`. */
+/** Today's date in Kansas City, as YYYY-MM-DD. */
+export function todayInKC(now = new Date()): string {
+  return now.toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+}
+
+/** A post is live when it isn't a draft and its date has arrived (Kansas City time). */
+export function isLive(s: Story, today = todayInKC()): boolean {
+  return !s.data.draft && s.data.date.toISOString().slice(0, 10) <= today;
+}
+
+/** True for posts that are finished but dated in the future: they go live on their date. */
+export function isScheduled(s: Story, today = todayInKC()): boolean {
+  return !s.data.draft && s.data.date.toISOString().slice(0, 10) > today;
+}
+
+/**
+ * All live stories, newest first. While running `npm run dev`, drafts and scheduled posts show too
+ * (labeled on their cards). The live site is rebuilt each morning by .github/workflows/scheduled-publish.yml,
+ * so scheduled posts appear on their date.
+ */
 export async function getStories(filter?: (s: Story) => boolean): Promise<Story[]> {
-  const all = await getCollection('stories', (s) => import.meta.env.DEV || !s.data.draft);
+  const today = todayInKC();
+  const all = await getCollection('stories', (s) => import.meta.env.DEV || isLive(s, today));
   return all
     .filter((s) => (filter ? filter(s) : true))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());

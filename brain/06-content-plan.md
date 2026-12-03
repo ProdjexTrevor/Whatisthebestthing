@@ -12,15 +12,19 @@ The plan for the first 12 weeks after launch. The week-by-week schedule is in
 
 > Set real numbers for goal 2 once the newsletter is connected and you see your first month.
 
-## Rhythm
+## Rhythm (updated Dec 3, 2026)
 
-| What | When | Where |
+| What | When | How |
 | --- | --- | --- |
-| **Main post** (essay or story) | Every Tuesday | Site, then shared on social |
-| **Weekly question email** | Every Sunday | Email list |
-| **Daily question** | Every day (automatic) | Homepage; also good for daily social posts |
-| **Video** | Once a month | Site (`/watch/`) + 30–60 second clips |
-| **Social** | 3–5 posts a week, cut from that week's piece | Instagram / short video (to confirm) |
+| **New post** | **Monday, Wednesday and Friday** | Written ahead, scheduled, and published automatically at 5 a.m. Central on its date |
+| **Weekly drafting** | Every Wednesday | A scheduled task writes the following week's three posts and sends the owner the list; anything can be held |
+| **Story slots** | When on the calendar | Need the owner's real moment by the `story_needed_by` date; otherwise the listed backup runs |
+| **Weekly question email** | Sundays, once a newsletter is connected | Built from that week's posts with `/weekly-pack` |
+| **Daily question** | Every day (automatic) | Homepage |
+| **Video** | When filmed | Site (`/watch/`) + clips |
+
+The calendar lives in [calendar.csv](calendar.csv). The original 12-week plan is kept in
+[calendar-original-plan.csv](calendar-original-plan.csv) for reference.
 
 ## Launch plan
 

@@ -3,7 +3,7 @@
 Every post idea lives here until it's written. Add ideas any time — half a sentence is enough.
 Ask Claude to "capture an idea" and it will add a row for you.
 
-**Status:** `idea` → `planned` (on the calendar) → `drafting` → `published` · or `parked`
+**Status:** `idea` → `planned` (on the calendar) → `drafting` → `scheduled` (written, goes live on its date) → `published` · or `parked`
 **Target search:** the phrase someone might type into Google to find this piece — a starting guess to confirm before drafting (see [07-seo.md](07-seo.md)). Becomes the post's `keyword`.
 **Needs:** what's missing before it can be drafted — usually *your story* (a real moment from your life).
 
@@ -15,11 +15,15 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | C02 | What I rehearse before every phone call | how to stop overthinking before a phone call | essay | The worst-case rehearsal vs. what actually happens | your story | planned |
 | C03 | Asking the question before a hard conversation | how to prepare for a difficult conversation | essay | A practical walk-through of using the question before a difficult talk | — | published |
 | C04 | The stranger at the coffee shop | how to talk to strangers | story | Small talk that turned into something more | a story | idea |
-| C05 | Reconnecting with an old friend | how to reconnect with an old friend | story | The best thing that could happen if you called them | your story | idea |
+| C05 | Reconnecting with an old friend | how to reconnect with an old friend | story | The best thing that could happen if you called them | your story | planned |
 | C06 | First day, new place | how to make friends in a new city | essay | Moving, new job, new church, new school — walking in expecting good | — | published |
 | C07 | We asked strangers the question | (video — no search target) | video | Street interviews: "What's the best thing that could happen today?" | filming | planned |
 | C08 | The 30-day best thing challenge | 30-day challenge for a better mindset | activity | One prompt a day for a month | — | published |
 | C09 | Morning prompts for expecting good things | morning journal prompts | activity | 31 prompts and a five-minute routine | — | published |
+| C10 | How to make friends as an adult | how to make friends as an adult | essay | Practical, hopeful guide; repetition, follow-up, invitations | — | scheduled |
+| C11 | When the holidays are lonely | how to help someone who is lonely during the holidays | essay | Noticing who's alone, and simple ways to include them | — | planned |
+| C12 | One question instead of resolutions | alternative to new year's resolutions | essay | Trade a list of resolutions for one daily question | — | planned |
+| C13 | Questions to ask a new friend | questions to ask a new friend | activity | Backup for C01 — questions that move past small talk | — | idea |
 
 ## Relate
 
@@ -34,6 +38,9 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | R07 | Marriage and the question | how to see the best in your spouse | essay | Asking it about a spouse or partner on an ordinary day | your story | idea |
 | R08 | Asked & answered, episode 1 | (video — no search target) | video | One person answers the question about a real moment in their life | a guest + filming | planned |
 | R09 | What your favorite game says about you | what your favorite game says about you | essay | Social commentary: five kinds of players (luck, trivia, strategy, social, silly) as a lens on how people handle uncertainty, show love and misread each other | — | published |
+| R10 | Holiday conversation starters for the family table | holiday conversation starters for family | activity | Questions that work across generations | — | scheduled |
+| R11 | Questions to ask your partner | questions to ask your partner | activity | Backup for R01 — best-thing questions for couples | — | idea |
+| R12 | How to talk to teenagers so they talk back | how to talk to teenagers | essay | Backup for B01 — side-by-side conversations, best-thing questions | — | idea |
 
 ## Gather
 
@@ -47,8 +54,15 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | G06 | What made that night the best night | what makes a dinner party memorable | essay | Breaking down a memorable evening: it was never the food | your story | idea |
 | G07 | Hosting when life is hard | how to gather people when you're going through a hard time | essay | Gathering during grief, illness or a rough season | — | published |
 | G08 | Porch supper, filmed | (video — no search target) | video | A real gathering from setup to the last guest leaving | filming | planned |
-| G09 | Holiday gatherings without the dread | how to enjoy family holidays without stress | essay | Asking the question before family holidays (seasonal: Nov–Dec) | — | idea |
+| G09 | Holiday gatherings without the dread | how to enjoy family holidays without stress | essay | Asking the question before family holidays (seasonal: Nov–Dec) | — | scheduled |
 | G10 | Host a porch night | porch party ideas | activity | Step-by-step plan for a recurring porch night with neighbors | — | published |
+| G11 | Winter gathering ideas | winter party ideas at home | activity | Cozy cold-weather gatherings | — | scheduled |
+| G12 | Simple holiday traditions to start this year | new holiday traditions to start | activity | Small, repeatable traditions | — | planned |
+| G13 | New Year's Eve at home | new years eve party ideas at home | activity | A low-key NYE built around the question | — | planned |
+| G14 | How to start a supper club | how to start a supper club | activity | Step-by-step; ties to Club Founder style | — | planned |
+| G15 | Game night ideas for adults | game night ideas for adults | activity | Ties to the game-types post | — | planned |
+| G16 | How to host a book club people actually come to | how to host a book club | activity | Format, picks, food, keeping it going | — | planned |
+| G17 | Galentine's and friends' night ideas | galentines day ideas | activity | Friends' night ideas for February | — | planned |
 
 ## Build up
 
@@ -57,11 +71,13 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | B01 | The sentence I still remember | words of encouragement that changed my life | story | Something someone said to you that changed your direction | your story | planned |
 | B02 | Say it out loud | how to encourage someone | essay | Why we think kind things and don't say them, and how to start | — | published |
 | B03 | Cheering from the bleachers | how to support a friend | story | Showing up for someone's big moment | your story | idea |
-| B04 | What I wish I'd told them | things to tell someone you admire | essay | Encouragement left unsaid, and saying it now | — | idea |
+| B04 | What I wish I'd told them | things to tell someone you admire | essay | Encouragement left unsaid, and saying it now | — | scheduled |
 | B05 | Celebrating small wins | how to celebrate small wins | essay | Making a big deal of small good news with the people around you | — | published |
 | B06 | Coaching kids with the question | how to encourage kids before a game | essay | Asking "what's the best thing that could happen?" before a game, test or recital | your story | published |
 | B07 | Thank-you notes, revived | how to write a thank-you note | essay | A specific note to one person a week | — | published |
 | B08 | The best thing jar | family gratitude jar | activity | Family jar for collecting the year's best things | — | published |
+| B09 | A toast to the best thing | holiday toast ideas | activity | Toast prompts for the holiday table | — | scheduled |
+| B10 | What to say to a friend who's struggling | what to say to a friend going through a hard time | essay | Words that help, words to skip | — | planned |
 
 ## Big pieces (cornerstone)
 
@@ -73,6 +89,11 @@ These explain the whole idea. Write them first — everything else links back to
 | X02 | What is the best thing that could happen? | what is the best thing that could happen | essay | The manifesto: what the question is and isn't | — | published |
 | X03 | How to ask the question (and when) | how to be more hopeful | essay | A practical guide: mornings, before conversations, before gatherings | — | published |
 | X04 | Why we built Gather | photo sharing app for friends | essay | The story behind the app | — | idea |
+| X05 | The best thing that could happen today | — | essay | Short Christmas Day reflection | — | planned |
+| X06 | What is the best thing that could happen in 2027? | new year reflection questions | activity | New Year prompts | — | planned |
+| S01 | Life as a side-scroller | what kind of player are you in life | essay | Series intro (owner's idea, see On the burner) | — | planned |
+| S02 | Speedrunners and collectors | — | essay | Series part 2 | — | planned |
+| S03 | Repeaters and action takers | — | essay | Series part 3 | — | planned |
 
 ## On the burner
 

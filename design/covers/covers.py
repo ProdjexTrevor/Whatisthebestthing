@@ -332,6 +332,90 @@ ART['types-of-game-players'] = ('sage', f'''
 {horizon(705, 300, 1300)}
 ''', 'Line drawing of a game night: a die, a yellow question card, a game pawn and a coral party hat')
 
+
+# --- Dec 2026 batch ---
+# Holiday gatherings — a wreath on a door with a coral bow
+_leaves = ''.join(f'<path d="M{800+120*math.cos(math.radians(a)):.1f} {440+120*math.sin(math.radians(a)):.1f} l{18*math.cos(math.radians(a+60)):.1f} {18*math.sin(math.radians(a+60)):.1f}" {Lw(6)}/>' for a in range(0, 360, 20))
+ART['how-to-enjoy-family-holidays-without-stress'] = ('sand', f"""
+<rect x="620" y="200" width="360" height="510" fill="{PAPER}"/>
+<rect x="620" y="200" width="360" height="510" {L}/>
+<circle cx="940" cy="470" r="9" fill="{INK}"/>
+<circle cx="800" cy="440" r="120" fill="none" stroke="{FOREST}" stroke-width="34"/>
+<circle cx="800" cy="440" r="120" {Lw(5)}/>
+{_leaves}
+<path d="M760 560 l40 -28 l40 28 l-12 60 l-28 -32 l-28 32 z" fill="{CORAL}"/>
+<path d="M760 560 l40 -28 l40 28" {L}/>
+<circle cx="760" cy="385" r="9" fill="{SUN}"/><circle cx="860" cy="360" r="9" fill="{CORAL}"/><circle cx="890" cy="470" r="9" fill="{SUN}"/><circle cx="700" cy="480" r="9" fill="{CORAL}"/>
+{horizon(712, 300, 1300)}
+""", 'Line drawing of a front door with a green wreath, a coral bow and little berries')
+
+# Holiday toast — two glasses clinking with sparkles
+ART['holiday-toast-ideas'] = ('clay', f"""
+<g transform="rotate(-14 690 480)">
+<path d="M620 300 h140 l-10 150 a60 60 0 0 1 -120 0 z" fill="{SUN}" fill-opacity="0.8"/>
+<path d="M620 300 h140 l-10 150 a60 60 0 0 1 -120 0 z" {L}/>
+<path d="M690 510 v150 M640 660 h100" {L}/>
+</g>
+<g transform="rotate(14 910 480)">
+<path d="M840 300 h140 l-10 150 a60 60 0 0 1 -120 0 z" fill="{CORAL}" fill-opacity="0.85"/>
+<path d="M840 300 h140 l-10 150 a60 60 0 0 1 -120 0 z" {L}/>
+<path d="M910 510 v150 M860 660 h100" {L}/>
+</g>
+{rays(800, 250, 20, 56, 8, 0, INK, 6)}
+{rays(600, 220, 0, 22, 4, 45)}{rays(1010, 210, 0, 22, 4, 45)}
+{horizon(712, 400, 1200)}
+""", 'Line drawing of two glasses, one yellow and one coral, clinking together with sparkles above')
+
+# Winter party — mug of cocoa with marshmallows and snowflakes
+_flakes = ''.join(rays(x, y, 0, r, 6, 0, INK, 4) for x, y, r in [(470, 260, 26), (1140, 300, 30), (560, 470, 18), (1080, 520, 20), (1230, 200, 16), (380, 400, 16)])
+ART['winter-party-ideas-at-home'] = ('butter', f"""
+{_flakes}
+<path d="M640 400 h300 v150 a110 110 0 0 1 -110 110 h-80 a110 110 0 0 1 -110 -110 z" fill="{CORAL}"/>
+<path d="M640 400 h300 v150 a110 110 0 0 1 -110 110 h-80 a110 110 0 0 1 -110 -110 z" {L}/>
+<path d="M940 440 h34 a50 50 0 0 1 0 100 h-44" {L}/>
+<ellipse cx="790" cy="400" rx="150" ry="18" fill="#8A5A3C"/>
+<rect x="700" y="372" width="44" height="34" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>
+<rect x="770" y="365" width="44" height="34" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>
+<rect x="836" y="374" width="44" height="34" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>
+<path d="M740 330 c-30-40 30-60 0-100 M840 330 c-30-40 30-60 0-100" {L}/>
+<path d="M560 712 h480" {L}/>
+""", 'Line drawing of a coral mug of hot cocoa topped with marshmallows, with snowflakes falling around it')
+
+# Things to tell someone you admire — a gift tag with a sun
+ART['things-to-tell-someone-you-admire'] = ('clay', f"""
+<path d="M700 220 c40 -40 120 -40 160 10" {L} stroke-dasharray="2 14"/>
+<path d="M600 300 h330 l120 140 l-120 140 h-330 z" fill="{PAPER}"/>
+<path d="M600 300 h330 l120 140 l-120 140 h-330 z" {L}/>
+<circle cx="960" cy="440" r="18" fill="#E9D7BF" stroke="{INK}" stroke-width="6"/>
+<circle cx="760" cy="440" r="56" fill="{CORAL}"/>
+{rays(760, 440, 74, 100, 8, 22.5)}
+<path d="M660 640 h300 M700 680 h220" {Lw(5)} stroke-opacity="0.5"/>
+""", 'Line drawing of a paper gift tag with a coral sun drawn on it')
+
+# Make friends as an adult — a bench with two cups and a sun
+ART['how-to-make-friends-as-an-adult'] = ('sand', f"""
+
+{horizon()}
+<path d="M480 540 h640 M480 600 h640 M520 600 v100 M1080 600 v100 M500 480 h600" {L}/>
+<path d="M520 480 v60 M1080 480 v60" {L}/>
+<path d="M700 500 h60 v-10 M840 500 h60 v-10" fill="none"/>
+<path d="M690 470 h56 l-6 70 h-44 z" fill="{PAPER}"/><path d="M690 470 h56 l-6 70 h-44 z" {L}/>
+<path d="M860 470 h56 l-6 70 h-44 z" fill="{SUN}"/><path d="M860 470 h56 l-6 70 h-44 z" {L}/>
+<path d="M710 440 c-16-20 16-30 0-52 M880 440 c-16-20 16-30 0-52" {Lw(5)}/>
+{sun(1160, 260, 40)}
+""", 'Line drawing of a park bench with two cups of coffee side by side and a sun rising behind')
+
+# Holiday conversation starters — fanned question cards
+def _card(x, y, r, fill):
+    return (f'<g transform="rotate({r} {x+90} {y+130})"><rect x="{x}" y="{y}" width="180" height="260" rx="16" fill="{fill}"/>'
+            f'<rect x="{x}" y="{y}" width="180" height="260" rx="16" {L}/>'
+            f'<path d="M{x+64} {y+100} a26 26 0 1 1 40 22 c-10 6-14 12-14 24" {L}/><circle cx="{x+90}" cy="{y+180}" r="7" fill="{INK}"/></g>')
+ART['holiday-conversation-starters-for-family'] = ('sage', f"""
+{_card(560, 290, -16, PAPER)}{_card(710, 260, 0, SUN)}{_card(860, 290, 16, CORAL)}
+{rays(800, 200, 0, 26, 4, 45)}{rays(560, 250, 0, 18, 4, 0)}{rays(1060, 250, 0, 18, 4, 0)}
+{horizon(712, 400, 1200)}
+""", 'Line drawing of three question cards fanned out in white, yellow and coral')
+
 def svg(slug):
     bg, body, _ = ART[slug]
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'

@@ -1,0 +1,57 @@
+# Scheduled publishing for imaginethebest.com
+#
+# Posts in src/content/stories/ with `draft: false` and a future `date` stay hidden until that date.
+# Every morning this job checks whether any post is dated today (Kansas City time). If so, it adds a
+# line to brain/publish-log.md and pushes. That push makes Vercel rebuild the site, and the post goes live.
+#
+# To hold a scheduled post: set `draft: true` in its file (or change its date) before 5 a.m. on its date.
+
+name: Scheduled publish
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # 11:00 UTC = 5 a.m. Central (6 a.m. during daylight time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find posts dated today
+        id: find
+        run: |
+          TODAY=$(TZ=America/Chicago date +%F)
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          : > /tmp/titles.txt
+          for f in src/content/stories/*.md; do
+            if grep -qx "date: $TODAY" "$f" && grep -qx "draft: false" "$f"; then
+              title=$(grep -m1 '^title:' "$f" | sed -E "s/^title: *//; s/^['\"]//; s/['\"]$//")
+              echo "$title|$(basename "$f" .md)" >> /tmp/titles.txt
+            fi
+          done
+          if [ -s /tmp/titles.txt ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
+          cat /tmp/titles.txt
+
+      - name: Log and push to trigger the rebuild
+        if: steps.find.outputs.found == 'true'
+        run: |
+          TODAY=${{ steps.find.outputs.today }}
+          LOG=brain/publish-log.md
+          [ -f "$LOG" ] || printf '# Publish log\n\nWritten automatically by the scheduled-publish job each time posts go live.\n\n' > "$LOG"
+          while IFS='|' read -r title slug; do
+            echo "- $TODAY — [$title](https://www.imaginethebest.com/read/$slug/)" >> "$LOG"
+          done < /tmp/titles.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$LOG"
+          git commit -m "Scheduled publish: $TODAY"
+          git push

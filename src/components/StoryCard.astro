@@ -1,6 +1,6 @@
 ---
 import CoverArt from './CoverArt.astro';
-import { metaLine, type Story } from '../lib/stories';
+import { metaLine, isScheduled, formatDate, type Story } from '../lib/stories';
 
 interface Props {
   story: Story;
@@ -11,7 +11,7 @@ const { story, showDek = false } = Astro.props;
 
 <a class="card" href={`/read/${story.id}/`}>
   <CoverArt story={story} />
-  <p class="meta">{metaLine(story)}{story.data.draft && ' · DRAFT'}</p>
+  <p class="meta">{metaLine(story)}{story.data.draft && ' · DRAFT'}{isScheduled(story) && ` · SCHEDULED ${formatDate(story.data.date)}`}</p>
   <h3>{story.data.title}</h3>
   {showDek && <p class="dek">{story.data.dek}</p>}
 </a>

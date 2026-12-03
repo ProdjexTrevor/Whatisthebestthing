@@ -1,19 +1,25 @@
-week,publish_date,idea_id,working_title,pillar,format,weekly_question,draft_due,status,notes
-0,2026-12-31,—,Pre-launch: write launch pieces + fill in voice guide,—,—,—,2026-12-31,planned,"Finish X01, X02, X03 before launch; site live on Vercel; newsletter connected"
-1,2027-01-05,X01,The morning I stopped rehearsing the worst,connect,essay,What is the best thing that could happen this year?,2026-12-22,drafting,Launch day. Origin story; sample draft exists — rewrite with your real story
-1,2027-01-05,X02,What is the best thing that could happen?,connect,essay,What is the best thing that could happen this year?,2026-12-26,published,"Launch day. The manifesto Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-1,2027-01-05,X03,How to ask the question (and when),connect,essay,What is the best thing that could happen this year?,2026-12-29,published,"Launch day. Practical guide; feature on homepage Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-2,2027-01-12,G02,The house will never be clean enough,gather,essay,Who could you invite over this week?,2027-01-07,published,"Link to /host/ Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-3,2027-01-19,R03,"""What was the best part of your week?""",relate,essay,What was the best part of your week — and who did you tell?,2027-01-14,published,"Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-4,2027-01-26,B02,Say it out loud,build-up,essay,Who needs to hear something encouraging from you?,2027-01-21,published,"Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-4,2027-01-28,C07,We asked strangers the question,connect,video,—,2027-01-21,planned,First video. Film by Jan 17; cut 30–60s clips for social
-5,2027-02-02,C01,The text I almost didn't send,connect,story,Who have you been meaning to text?,2027-01-28,planned,Needs your story
-6,2027-02-09,G05,The first text,gather,essay,What is the best thing that could happen if you invited them?,2027-02-04,published,"Ties to Host app's first-text feature Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-7,2027-02-16,B07,"Thank-you notes, revived",build-up,essay,Who could you thank — specifically — this week?,2027-02-11,published,"Week of Valentine's Day Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-8,2027-02-23,R01,The story I told myself about them,relate,essay,Who are you assuming the worst about?,2027-02-18,planned,Needs your story
-8,2027-02-25,R08,"Asked & answered, episode 1",relate,video,—,2027-02-18,planned,Second video. Line up a guest by Feb 1
-9,2027-03-02,G03,"One pot, open door",gather,essay,What is the simplest way you could gather people this week?,2027-02-25,published,"Published early as backfill on Dec 1, 2026; pick a replacement idea for this slot."
-10,2027-03-09,C02,What I rehearse before every phone call,connect,essay,What are you bracing for this week?,2027-03-04,planned,Needs your story
-11,2027-03-16,B01,The sentence I still remember,build-up,story,What's the best thing anyone ever said to you?,2027-03-11,planned,Invite readers to reply with theirs (future story bank)
-12,2027-03-23,G01,"Twelve neighbors, one long table",gather,story,What is the best thing that could happen on your street?,2027-03-18,planned,Needs a real dinner — host one in early March
-12,2027-03-25,G08,"Porch supper, filmed",gather,video,—,2027-03-18,planned,Third video. Film at the G01 dinner
+date,day,idea_id,working_title,pillar,format,keyword,status,story_needed_by,backup_if_no_story,notes
+2026-12-07,Mon,G09,Holiday gatherings without the dread,gather,essay,how to enjoy family holidays without the stress,scheduled,,,
+2026-12-09,Wed,B09,A toast to the best thing,build-up,activity,holiday toast ideas,scheduled,,,Holiday-table toast prompts
+2026-12-11,Fri,G11,Winter gathering ideas,gather,activity,winter party ideas at home,scheduled,,,
+2026-12-14,Mon,B04,What I wish I'd told them,build-up,essay,things to tell someone you admire,scheduled,,,Year-end encouragement
+2026-12-16,Wed,C10,How to make friends as an adult,connect,essay,how to make friends as an adult,scheduled,,,Big search phrase; link to new-city post
+2026-12-18,Fri,R10,Holiday conversation starters for the family table,relate,activity,holiday conversation starters for family,scheduled,,,
+2026-12-21,Mon,C11,When the holidays are lonely,connect,essay,how to help someone who is lonely during the holidays,planned,,,
+2026-12-23,Wed,G12,Simple holiday traditions to start this year,gather,activity,new holiday traditions to start,planned,,,
+2026-12-25,Fri,X05,The best thing that could happen today,connect,essay,,planned,,,Short Christmas Day reflection
+2026-12-28,Mon,X06,What is the best thing that could happen in 2027?,connect,activity,new year reflection questions,planned,,,New Year prompts; feature on homepage
+2026-12-30,Wed,G13,New Year's Eve at home,gather,activity,new years eve party ideas at home,planned,,,
+2027-01-01,Fri,C12,One question instead of resolutions,connect,essay,alternative to new year's resolutions,planned,,,
+2027-01-04,Mon,C05,How to reconnect with an old friend,connect,essay,how to reconnect with an old friend,planned,,,Guide; add owner's story later if he has one
+2027-01-06,Wed,G14,How to start a supper club,gather,activity,how to start a supper club,planned,,,Link to Host quiz (Club Founder)
+2027-01-08,Fri,S01,Life as a side-scroller,relate,essay,what kind of player are you in life,planned,,,Side-scroller series 1 of 3 (owner's idea in the idea bank)
+2027-01-11,Mon,C01,The text I almost didn't send,connect,story,how to reach out to a friend after a long time,needs story,2027-01-04,C13 Questions to ask a new friend,
+2027-01-13,Wed,G15,Game night ideas for adults,gather,activity,game night ideas for adults,planned,,,Link to the games post
+2027-01-15,Fri,S02,Speedrunners and collectors,relate,essay,,planned,,,Side-scroller series 2 of 3
+2027-01-18,Mon,R01,The story I told myself about them,relate,essay,how to stop assuming the worst about people,needs story,2027-01-11,R11 Questions to ask your partner,
+2027-01-20,Wed,B10,What to say to a friend who's struggling,build-up,essay,what to say to a friend going through a hard time,planned,,,
+2027-01-22,Fri,S03,Repeaters and action takers,relate,essay,,planned,,,Side-scroller series 3 of 3
+2027-01-25,Mon,B01,The sentence I still remember,build-up,story,words of encouragement that changed my life,needs story,2027-01-18,R12 How to talk to teenagers so they talk back,
+2027-01-27,Wed,G16,How to host a book club people actually come to,gather,activity,how to host a book club,planned,,,
+2027-01-29,Fri,G17,Galentine's and friends' night ideas,gather,activity,galentines day ideas,planned,,,For Feb 13
