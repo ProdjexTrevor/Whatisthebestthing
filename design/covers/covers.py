@@ -416,6 +416,34 @@ ART['holiday-conversation-starters-for-family'] = ('sage', f"""
 {horizon(712, 400, 1200)}
 """, 'Line drawing of three question cards fanned out in white, yellow and coral')
 
+# Lonely at the holidays — a long table with one chair pulled out and waiting
+def _chair(x, flip=1, out=0):
+    return (f'<g transform="translate({out} 0)"><path d="M{x} 560 h{110*flip} M{x} 560 V380 M{x} 560 V700 M{x+110*flip} 560 V700" {L}/></g>')
+ART['how-to-help-someone-lonely-during-the-holidays'] = ('sand', f"""
+{sun(800, 240, 40)}
+<rect x="430" y="470" width="740" height="40" fill="{PAPER}"/>
+<rect x="430" y="470" width="740" height="40" {L}/>
+<path d="M480 510 V700 M1120 510 V700" {L}/>
+<path d="M600 470 v-60 M800 470 v-70 M1000 470 v-60" {Lw(10)}/>
+<path d="M600 398 c-14 -18 -6 -36 0 -46 c6 10 14 28 0 46 z M800 388 c-14 -18 -6 -36 0 -46 c6 10 14 28 0 46 z M1000 398 c-14 -18 -6 -36 0 -46 c6 10 14 28 0 46 z" fill="{SUN}" stroke="{INK}" stroke-width="4"/>
+{_chair(330, 1)}
+<rect x="1260" y="546" width="130" height="18" rx="6" fill="{CORAL}"/>
+{_chair(1270, -1, 120)}
+{horizon(712, 220, 1420)}
+""", 'Line drawing of a holiday table with candles and two chairs, one pulled out with a coral cushion, under a small coral sun')
+
+# New holiday traditions — three candles of different heights with a sun above
+def _candle(x, h, fill):
+    top = 680 - h
+    return (f'<rect x="{x-40}" y="{top}" width="80" height="{h}" fill="{fill}"/><rect x="{x-40}" y="{top}" width="80" height="{h}" {L}/>'
+            f'<path d="M{x} {top} v-24" {Lw(5)}/><path d="M{x} {top-30} c-22 -26 -10 -54 0 -70 c10 16 22 44 0 70 z" fill="{SUN}" stroke="{INK}" stroke-width="5"/>')
+ART['new-holiday-traditions-to-start'] = ('butter', f"""
+{sun(800, 220, 36)}
+{_candle(620, 200, PAPER)}{_candle(800, 290, CORAL)}{_candle(980, 150, PAPER)}
+<path d="M500 690 h600" {L}/>
+{rays(460, 380, 0, 20, 4, 45)}{rays(1140, 360, 0, 20, 4, 45)}
+""", 'Line drawing of three lit candles of different heights, the tallest coral, with a small sun above them')
+
 def svg(slug):
     bg, body, _ = ART[slug]
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'

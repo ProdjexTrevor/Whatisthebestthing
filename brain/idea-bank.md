@@ -21,7 +21,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | C08 | The 30-day best thing challenge | 30-day challenge for a better mindset | activity | One prompt a day for a month | — | published |
 | C09 | Morning prompts for expecting good things | morning journal prompts | activity | 31 prompts and a five-minute routine | — | published |
 | C10 | How to make friends as an adult | how to make friends as an adult | essay | Practical, hopeful guide; repetition, follow-up, invitations | — | scheduled |
-| C11 | When the holidays are lonely | how to help someone who is lonely during the holidays | essay | Noticing who's alone, and simple ways to include them | — | planned |
+| C11 | When the holidays are lonely | how to help someone who is lonely during the holidays | essay | Noticing who's alone, and simple ways to include them | — | scheduled |
 | C12 | One question instead of resolutions | alternative to new year's resolutions | essay | Trade a list of resolutions for one daily question | — | planned |
 | C13 | Questions to ask a new friend | questions to ask a new friend | activity | Backup for C01 — questions that move past small talk | — | idea |
 
@@ -57,7 +57,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | G09 | Holiday gatherings without the dread | how to enjoy family holidays without stress | essay | Asking the question before family holidays (seasonal: Nov–Dec) | — | scheduled |
 | G10 | Host a porch night | porch party ideas | activity | Step-by-step plan for a recurring porch night with neighbors | — | published |
 | G11 | Winter gathering ideas | winter party ideas at home | activity | Cozy cold-weather gatherings | — | scheduled |
-| G12 | Simple holiday traditions to start this year | new holiday traditions to start | activity | Small, repeatable traditions | — | planned |
+| G12 | Simple holiday traditions to start this year | new holiday traditions to start | activity | Small, repeatable traditions | — | scheduled |
 | G13 | New Year's Eve at home | new years eve party ideas at home | activity | A low-key NYE built around the question | — | planned |
 | G14 | How to start a supper club | how to start a supper club | activity | Step-by-step; ties to Club Founder style | — | planned |
 | G15 | Game night ideas for adults | game night ideas for adults | activity | Ties to the game-types post | — | planned |
