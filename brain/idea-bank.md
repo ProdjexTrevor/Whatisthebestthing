@@ -58,7 +58,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | G10 | Host a porch night | porch party ideas | activity | Step-by-step plan for a recurring porch night with neighbors | — | published |
 | G11 | Winter gathering ideas | winter party ideas at home | activity | Cozy cold-weather gatherings | — | scheduled |
 | G12 | Simple holiday traditions to start this year | new holiday traditions to start | activity | Small, repeatable traditions | — | scheduled |
-| G13 | New Year's Eve at home | new years eve party ideas at home | activity | A low-key NYE built around the question | — | planned |
+| G13 | New Year's Eve at home | new years eve party ideas at home | activity | A low-key NYE built around the question | — | scheduled |
 | G14 | How to start a supper club | how to start a supper club | activity | Step-by-step; ties to Club Founder style | — | planned |
 | G15 | Game night ideas for adults | game night ideas for adults | activity | Ties to the game-types post | — | planned |
 | G16 | How to host a book club people actually come to | how to host a book club | activity | Format, picks, food, keeping it going | — | planned |
@@ -89,8 +89,8 @@ These explain the whole idea. Write them first — everything else links back to
 | X02 | What is the best thing that could happen? | what is the best thing that could happen | essay | The manifesto: what the question is and isn't | — | published |
 | X03 | How to ask the question (and when) | how to be more hopeful | essay | A practical guide: mornings, before conversations, before gatherings | — | published |
 | X04 | Why we built Gather | photo sharing app for friends | essay | The story behind the app | — | idea |
-| X05 | The best thing that could happen today | — | essay | Short Christmas Day reflection | — | planned |
-| X06 | What is the best thing that could happen in 2027? | new year reflection questions | activity | New Year prompts | — | planned |
+| X05 | The best thing that could happen today | christmas day reflection | essay | Short Christmas Day reflection | — | scheduled |
+| X06 | What is the best thing that could happen in 2027? | new year reflection questions | activity | New Year prompts | — | scheduled |
 | S01 | Life as a side-scroller | what kind of player are you in life | essay | Series intro (owner's idea, see On the burner) | — | planned |
 | S02 | Speedrunners and collectors | — | essay | Series part 2 | — | planned |
 | S03 | Repeaters and action takers | — | essay | Series part 3 | — | planned |

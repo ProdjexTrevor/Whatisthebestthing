@@ -444,6 +444,48 @@ ART['new-holiday-traditions-to-start'] = ('butter', f"""
 {rays(460, 380, 0, 20, 4, 45)}{rays(1140, 360, 0, 20, 4, 45)}
 """, 'Line drawing of three lit candles of different heights, the tallest coral, with a small sun above them')
 
+# Christmas Day reflection — a window at dawn, sun rising behind it, one candle on the sill
+ART['christmas-day-reflection'] = ('sand', f"""
+<rect x="560" y="230" width="480" height="420" fill="{BG['butter']}"/>
+{arcs(800, 560, (200, 150, 100))}
+<circle cx="800" cy="560" r="70" fill="{CORAL}"/>
+{rays(800, 560, 88, 114, 8, 22.5, only_top=True)}
+<rect x="560" y="230" width="480" height="420" {L}/>
+<path d="M800 230 V650 M560 440 H1040" {Lw(10)}/>
+<path d="M520 650 h560 v34 h-560 z" fill="{PAPER}"/><path d="M520 650 h560 v34 h-560 z" {L}/>
+<rect x="955" y="570" width="44" height="80" fill="{PAPER}"/><rect x="955" y="570" width="44" height="80" {Lw(6)}/>
+<path d="M977 570 v-16" {Lw(5)}/><path d="M977 548 c-16 -20 -8 -40 0 -52 c8 12 16 32 0 52 z" fill="{SUN}" stroke="{INK}" stroke-width="5"/>
+""", 'Line drawing of a window at dawn with a small coral sun rising behind it and a single lit candle on the sill')
+
+# New year reflection questions — open notebook and pencil, sun rising behind
+ART['new-year-reflection-questions'] = ('butter', f"""
+{arcs(800, 520, (330, 260, 190))}
+{sun(800, 330, 52)}
+{horizon(520, 300, 1300)}
+<path d="M800 470 C700 430 580 430 500 450 V700 C580 680 700 680 800 720 Z" fill="{PAPER}"/>
+<path d="M800 470 C900 430 1020 430 1100 450 V700 C1020 680 900 680 800 720 Z" fill="{PAPER}"/>
+<path d="M800 470 C700 430 580 430 500 450 V700 C580 680 700 680 800 720 Z" {L}/>
+<path d="M800 470 C900 430 1020 430 1100 450 V700 C1020 680 900 680 800 720 Z" {L}/>
+<path d="M560 520 h170 M560 570 h170 M560 620 h120 M870 520 h170 M870 570 h130" {Lw(5)} stroke-opacity="0.5"/>
+<g transform="rotate(-35 1010 620)"><rect x="930" y="604" width="190" height="32" fill="{SUN}"/><rect x="930" y="604" width="190" height="32" {Lw(6)}/>
+<path d="M930 604 l-36 16 l36 16" fill="{PAPER}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/></g>
+""", 'Line drawing of an open notebook with a pencil, and a coral sun rising over the horizon behind it')
+
+# New Year's Eve at home — two glasses clinking under a clock near midnight
+def _glass(x, tilt, fill):
+    return (f'<g transform="rotate({tilt} {x} 690)"><path d="M{x-48} 430 h96 l-12 130 a36 36 0 0 1 -72 0 z" fill="{fill}"/>'
+            f'<path d="M{x-48} 430 h96 l-12 130 a36 36 0 0 1 -72 0 z" {L}/><path d="M{x} 596 V690 M{x-44} 690 h88" {L}/></g>')
+ART['new-years-eve-party-ideas-at-home'] = ('sage', f"""
+<circle cx="1110" cy="300" r="84" fill="{PAPER}"/><circle cx="1110" cy="300" r="84" {L}/>
+<path d="M1110 300 V236 M1110 300 L1098 240" {Lw(8)}/>
+<circle cx="1110" cy="300" r="9" fill="{CORAL}"/>
+{_glass(700, 12, SUN)}{_glass(900, -12, CORAL)}
+{rays(800, 400, 22, 50, 7, 205, only_top=True)}
+{rays(500, 330, 0, 26, 8, 0, color=CORAL, w=5)}{rays(640, 250, 0, 18, 8, 22.5, color=SUN, w=5)}
+{rays(540, 560, 0, 18, 4, 45)}{rays(1060, 560, 0, 18, 4, 45)}
+{horizon(712, 400, 1200)}
+""", "Line drawing of two glasses clinking beside a round clock near midnight, with small coral and yellow bursts around them")
+
 def svg(slug):
     bg, body, _ = ART[slug]
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'
