@@ -5,3 +5,4 @@ Written automatically by the scheduled-publish job each time posts go live.
 - 2026-12-07 — [Holiday gatherings without the dread](https://www.imaginethebest.com/read/how-to-enjoy-family-holidays-without-stress/)
 - 2026-12-09 — [A toast to the best thing](https://www.imaginethebest.com/read/holiday-toast-ideas/)
 - 2026-12-11 — [Winter gathering ideas](https://www.imaginethebest.com/read/winter-party-ideas-at-home/)
+- 2026-12-16 — [How to make friends as an adult](https://www.imaginethebest.com/read/how-to-make-friends-as-an-adult/)
