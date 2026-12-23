@@ -8,3 +8,4 @@ Written automatically by the scheduled-publish job each time posts go live.
 - 2026-12-16 — [How to make friends as an adult](https://www.imaginethebest.com/read/how-to-make-friends-as-an-adult/)
 - 2026-12-18 — [Holiday conversation starters for the family table](https://www.imaginethebest.com/read/holiday-conversation-starters-for-family/)
 - 2026-12-21 — [The empty chair you can fill](https://www.imaginethebest.com/read/how-to-help-someone-lonely-during-the-holidays/)
+- 2026-12-23 — [Small traditions worth starting this year](https://www.imaginethebest.com/read/new-holiday-traditions-to-start/)
