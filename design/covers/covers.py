@@ -486,6 +486,49 @@ ART['new-years-eve-party-ideas-at-home'] = ('sage', f"""
 {horizon(712, 400, 1200)}
 """, "Line drawing of two glasses clinking beside a round clock near midnight, with small coral and yellow bursts around them")
 
+# Alternative to resolutions — a notepad of crossed-out lines beside one rising sun
+ART['alternative-to-new-years-resolutions'] = ('sand', f"""
+<rect x="430" y="280" width="320" height="400" rx="14" fill="{PAPER}"/>
+<rect x="430" y="280" width="320" height="400" rx="14" {L}/>
+<path d="M480 260 v44 M590 260 v44 M700 260 v44" {L}/>
+<path d="M480 380 h220 M480 440 h200 M480 500 h220 M480 560 h170" {Lw(10)} stroke-opacity="0.25"/>
+<path d="M466 392 L714 370 M466 452 L694 430 M466 512 L714 490 M466 570 L664 552" fill="none" stroke="{CORAL}" stroke-width="6" stroke-linecap="round"/>
+{arcs(1040, 700, (250, 190, 130))}
+<circle cx="1040" cy="700" r="80" fill="{CORAL}"/>
+{rays(1040, 700, 100, 130, 8, 22.5, only_top=True)}
+<rect x="0" y="702" width="1600" height="198" fill="{BG['sand']}"/>
+{horizon(700, 300, 1300)}
+""", 'Line drawing of a notepad with its lines crossed out beside a coral sun rising over the horizon')
+
+# Reconnect with an old friend — two phones far apart joined by a dotted arc
+def _phone(x, y, fill):
+    return (f'<rect x="{x}" y="{y}" width="170" height="320" rx="28" fill="{PAPER}"/><rect x="{x}" y="{y}" width="170" height="320" rx="28" {L}/>'
+            f'<path d="M{x+60} {y+26} h50" {Lw(5)}/><rect x="{x+24}" y="{y+90}" width="110" height="44" rx="18" fill="{fill}"/>'
+            f'<rect x="{x+24}" y="{y+90}" width="110" height="44" rx="18" {Lw(5)}/>')
+ART['how-to-reconnect-with-an-old-friend'] = ('sage', f"""
+{sun(800, 560, 44)}
+{_phone(360, 360, SUN)}{_phone(1070, 360, CORAL)}
+<path d="M450 340 C560 120 1040 120 1150 340" fill="none" stroke="{CORAL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"/>
+{horizon(712, 300, 1300)}
+""", 'Line drawing of two phones far apart joined by a dotted coral arc, with a small sun rising between them')
+
+# Supper club — soup pot beside a calendar page with one date circled
+ART['how-to-start-a-supper-club'] = ('butter', f"""
+<path d="M560 440 c-26-34 26-52 0-86 M640 430 c-26-34 26-52 0-86" {L}/>
+<ellipse cx="600" cy="500" rx="170" ry="20" fill="{CORAL}"/>
+<path d="M430 500 h340 v120 a60 60 0 0 1 -60 60 h-220 a60 60 0 0 1 -60 -60 z" fill="{PAPER}"/>
+<path d="M430 500 h340 v120 a60 60 0 0 1 -60 60 h-220 a60 60 0 0 1 -60 -60 z" {L}/>
+<path d="M412 500 h376 M430 540 h-36 M770 540 h36" {L}/>
+<rect x="880" y="300" width="300" height="380" rx="18" fill="{PAPER}"/>
+<rect x="880" y="300" width="300" height="380" rx="18" {L}/>
+<path d="M880 370 H1180 M950 280 v40 M1110 280 v40" {L}/>
+{''.join(f'<circle cx="{930+(i%4)*67}" cy="{430+(i//4)*70}" r="12" fill="none" stroke="{INK}" stroke-width="4" stroke-opacity="0.45"/>' for i in range(12) if i != 5)}
+<circle cx="997" cy="500" r="26" fill="{CORAL}"/>
+<circle cx="997" cy="500" r="40" fill="none" stroke="{INK}" stroke-width="5"/>
+{sun(1240, 230, 34)}
+<path d="M360 712 h880" {L}/>
+""", 'Line drawing of a soup pot with steam beside a calendar page with one date circled in coral')
+
 def svg(slug):
     bg, body, _ = ART[slug]
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'

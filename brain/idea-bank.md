@@ -15,14 +15,14 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | C02 | What I rehearse before every phone call | how to stop overthinking before a phone call | essay | The worst-case rehearsal vs. what actually happens | your story | planned |
 | C03 | Asking the question before a hard conversation | how to prepare for a difficult conversation | essay | A practical walk-through of using the question before a difficult talk | — | published |
 | C04 | The stranger at the coffee shop | how to talk to strangers | story | Small talk that turned into something more | a story | idea |
-| C05 | Reconnecting with an old friend | how to reconnect with an old friend | story | The best thing that could happen if you called them | your story | planned |
+| C05 | The friend you keep meaning to call | how to reconnect with an old friend | essay | Guide: the best thing that could happen if you reach out; first message, awkwardness, keeping it going (add owner's story later if he has one) | — | scheduled |
 | C06 | First day, new place | how to make friends in a new city | essay | Moving, new job, new church, new school — walking in expecting good | — | published |
 | C07 | We asked strangers the question | (video — no search target) | video | Street interviews: "What's the best thing that could happen today?" | filming | planned |
 | C08 | The 30-day best thing challenge | 30-day challenge for a better mindset | activity | One prompt a day for a month | — | published |
 | C09 | Morning prompts for expecting good things | morning journal prompts | activity | 31 prompts and a five-minute routine | — | published |
 | C10 | How to make friends as an adult | how to make friends as an adult | essay | Practical, hopeful guide; repetition, follow-up, invitations | — | scheduled |
 | C11 | When the holidays are lonely | how to help someone who is lonely during the holidays | essay | Noticing who's alone, and simple ways to include them | — | scheduled |
-| C12 | One question instead of resolutions | alternative to new year's resolutions | essay | Trade a list of resolutions for one daily question | — | planned |
+| C12 | One question instead of resolutions | alternative to new year's resolutions | essay | Trade a list of resolutions for one daily question | — | scheduled |
 | C13 | Questions to ask a new friend | questions to ask a new friend | activity | Backup for C01 — questions that move past small talk | — | idea |
 
 ## Relate
@@ -59,7 +59,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | G11 | Winter gathering ideas | winter party ideas at home | activity | Cozy cold-weather gatherings | — | scheduled |
 | G12 | Simple holiday traditions to start this year | new holiday traditions to start | activity | Small, repeatable traditions | — | scheduled |
 | G13 | New Year's Eve at home | new years eve party ideas at home | activity | A low-key NYE built around the question | — | scheduled |
-| G14 | How to start a supper club | how to start a supper club | activity | Step-by-step; ties to Club Founder style | — | planned |
+| G14 | The dinner that comes back every month | how to start a supper club | activity | Step-by-step; ties to Club Founder style | — | scheduled |
 | G15 | Game night ideas for adults | game night ideas for adults | activity | Ties to the game-types post | — | planned |
 | G16 | How to host a book club people actually come to | how to host a book club | activity | Format, picks, food, keeping it going | — | planned |
 | G17 | Galentine's and friends' night ideas | galentines day ideas | activity | Friends' night ideas for February | — | planned |
