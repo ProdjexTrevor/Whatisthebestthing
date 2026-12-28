@@ -1,0 +1,90 @@
+/* The "Your why" game (/why/). Everything is nested in #why so nothing leaks into the rest of the site. */
+#why{
+&{color-scheme:light;--sky:#0d3138;--ink:#14282c;--paper:#fff1e9;--blush:#ffd8c8;--coral:#cf3f2a;--line:#14282c2e}
+*{box-sizing:border-box;min-width:0}
+&{position:relative;background:var(--sky);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;scroll-margin-top:0}
+h1,h2,h3,p{margin:0}h1,h2,h3,.d{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:22px;font-weight:800}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:12px}
+button{min-height:44px;padding:8px 18px;border:0;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
+button.alt{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid #14282c80;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #ffd15c;outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100% - 1160px)/2),4vw);background:var(--paper)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+nav.tabs{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:center;gap:4px;padding:10px 16px;color:#fff}
+nav.tabs button{background:none;color:#fff;padding:8px 14px;border-radius:99px}
+nav.tabs button[aria-current=page]{background:#fff;color:var(--ink)}
+.sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#swipe{position:relative;min-height:max(calc(100svh - var(--head)),560px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:14px;padding:66px 16px 18px;color:#fff;overflow:hidden}
+#swipe>*:not(.sky){position:relative}
+.top{text-align:center;width:min(100%,440px)}
+.top h1{font-size:clamp(23px,4vw,32px)}
+.top .row{justify-content:space-between;margin-top:8px;font-size:15px;flex-wrap:nowrap}
+.top select{width:auto;min-height:44px;padding:4px 8px;background:#ffffff1f;color:#fff;border-color:#ffffff80}.top option{color:#14282c}
+.top button{padding:6px 12px;font-size:15px}
+.prog{height:6px;border-radius:9px;background:#ffffff38;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .25s}
+#stack{width:min(100%,360px,calc((100svh - var(--around))*.76));min-width:min(100%,220px);aspect-ratio:.76;align-self:center}
+.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;display:grid;gap:0;grid-template-rows:minmax(0,1fr) auto;box-shadow:0 14px 0 -6px #0006;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+.card.next{transform:scale(.95) translateY(16px);pointer-events:none}
+.card.fly{transition:transform .3s ease-in,opacity .3s}
+.card.back{transition:transform .25s}
+.card svg{width:100%;height:100%;display:block}
+.card p{margin:0 12px 12px;padding:16px;min-height:112px;display:grid;place-items:center;text-align:center;background:var(--paper);color:var(--ink);border-radius:12px;outline:2px solid;outline-offset:-7px;font:800 clamp(20px,5.4vw,25px)/1.12 Gabarito,sans-serif;text-wrap:balance}
+.stamp{position:absolute;top:22px;padding:4px 16px;border-radius:12px;font:800 34px/1.2 Gabarito,sans-serif;opacity:0;background:#fff;color:var(--ink)}
+.stamp.y{left:20px;transform:rotate(-10deg)}.stamp.n{right:20px;transform:rotate(10deg);background:var(--ink);color:#fff}
+.pads{display:flex;gap:16px;align-items:center;justify-content:center}
+.pads button{border-radius:99px;min-height:60px;min-width:116px;font:800 21px Gabarito,sans-serif}
+#no{background:var(--ink);box-shadow:inset 0 0 0 2px #fff}#yes{background:#fff;color:var(--ink)}
+#undo{min-width:0;min-height:48px;padding:0 16px;font:600 15px Figtree,sans-serif;background:#14282cb0}
+#undo:disabled{opacity:.45;cursor:default}
+.hint{font-size:14px;text-align:center;margin-top:10px;background:#14282cb0;border-radius:99px;padding:3px 14px}
+#probe{width:min(100%,520px);align-self:center;background:var(--paper);color:var(--ink);border-radius:22px;padding:26px 22px;grid-row:1/-1}
+#probe h2{margin:8px 0 6px}#probe .opts{display:grid;gap:10px;margin-top:18px}
+#probe .opts button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);text-align:left;min-height:54px}
+#probe .opts button:hover{background:var(--blush)}
+
+.hero{position:relative;min-height:clamp(600px,90vh,740px);color:#fff;overflow:hidden;padding:84px max(16px,calc((100% - 1160px)/2),4vw) 150px}
+.hero>*:not(.sky){position:relative}.hero h1{max-width:15em}.hero p{max-width:56ch;margin-top:14px;font-size:17px}
+.tag{position:absolute!important;transform:translate(-50%,-50%);font:800 20px Gabarito,sans-serif;background:#14282cd0;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(28px,5vw,64px)}
+.two p{margin-top:12px;max-width:62ch}
+.bars{display:grid;gap:9px;margin-top:18px}
+.bars>div{display:grid;grid-template-columns:86px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:15px}
+.bars i{display:block;height:20px;border-radius:5px;background:#14282c40;min-width:3px}.bars .hot i{background:var(--coral)}.bars .hot{font-weight:600}
+.bars b{font-weight:inherit;text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:14px;opacity:.85}
+.ev{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ev li{background:var(--blush);border-radius:8px;padding:5px 11px;font-size:15px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:24px}
+.goal{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.goal header{padding:18px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.goal>div{padding:18px 20px 22px;display:grid;gap:14px;align-content:start}
+.goal textarea{font:600 18px/1.35 Figtree,sans-serif;min-height:104px;resize:vertical;margin-top:6px}
+.goal label,.goal dt{font-weight:600}.goal dl{margin:0;display:grid;gap:12px}.goal dd{margin:2px 0 0}
+.goal button{justify-self:start;padding:6px 14px;font-size:15px}
+.split{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:18px}.split span{display:grid;place-items:center;font-weight:600;font-size:15px;text-align:center;line-height:1.15;padding:0 4px}
+input[type=range]{padding:0;accent-color:var(--coral);max-width:420px;border:0;background:none}
+details summary{cursor:pointer;min-height:44px;font:800 22px/44px Gabarito,sans-serif}
+.yes{columns:2 300px;column-gap:40px}.yes section{break-inside:avoid;margin-bottom:20px}.yes ul{margin:4px 0;padding-left:18px}
+
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
+.ppl>div{background:#fff;border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start;border-top:10px solid var(--c)}
+.ppl .row button{padding:6px 12px;font-size:15px}
+.grp{display:grid;gap:14px;margin-top:20px}.grp>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center}
+.grp .l{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:center;font-size:13px;line-height:18px}.grp .l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp i{display:block;height:13px;border-radius:4px;min-width:3px}
+.list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.list li{background:#fff;border-radius:10px;padding:10px 14px}
+
+}
+
+/* A slimmer site header on this page, so the card and its buttons fit on one screen. */
+#why { --head: 72px; --around: 410px; }
+body:has(#why) .site-header .wrap { padding-top: 12px; padding-bottom: 12px; gap: 2px 16px; }
+body:has(#why) .site-header .wrap:has(.rule) { display: none; }
+@media (max-width: 640px) {
+  #why { --head: 112px; --around: 440px; }
+  body:has(#why) .site-nav { gap: 0 14px; }
+}

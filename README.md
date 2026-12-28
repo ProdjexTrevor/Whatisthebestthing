@@ -16,6 +16,7 @@ question. Built with [Astro](https://astro.build) in the "Horizon" design.
 | `/watch/` | Videos |
 | `/topics/<topic>/` | Everything in one theme: connect, relate, gather, build-up |
 | `/host/` | The Host idea picker (works in the browser, no server needed) |
+| `/why/` | The New Year's resolution card game (works in the browser, no server needed) |
 | `/gather/` | Gather app page (coming soon) |
 | `/about/` | About the project |
 

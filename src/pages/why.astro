@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/why.css';
+// The New Year's resolution card game. Cards: src/data/why-deck.js. Logic: src/lib/why-game.js.
+---
+
+<Base
+  title="New Year's resolution game: find your why"
+  description="Swipe yes or no on New Year's resolutions, see the why behind your choices, and turn it into three goals for 2027. Play alone or compare with friends."
+>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap" />
+  <div id="why">
+    <nav class="tabs" aria-label="Game views"><button data-go="swipe">Swipe</button><button data-go="mine">My why</button><button data-go="compare">Compare</button></nav>
+    <div id="swipe">
+  <canvas class="sky" id="sky1" aria-hidden="true"></canvas>
+  <div class="top" id="topbar">
+    <h1>What do you want from 2027?</h1>
+    <div class="row"><button class="alt" id="who"></button><span id="count"></span>
+      <select id="target" aria-label="How many cards to play"><option value="50">50 cards</option><option value="100">100 cards</option><option value="250">250 cards</option><option value="500">All 500</option></select></div>
+    <div class="prog"><i id="bar"></i></div>
+  </div>
+  <div id="stack"></div>
+  <div id="ctrl"><div class="pads"><button id="no">No</button><button id="undo">Undo</button><button id="yes">Yes</button></div>
+    <p class="hint" id="hint"></p></div>
+  <section id="probe" hidden></section>
+  <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</div>
+    <div id="mine" hidden></div>
+    <div id="compare" hidden></div>
+    <noscript><p style="padding: 24px; color: #fff">This game needs JavaScript turned on.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import '../lib/why-game.js';
+</script>

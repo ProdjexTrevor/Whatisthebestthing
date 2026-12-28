@@ -22,6 +22,7 @@ export const site = {
     { label: 'Watch', href: '/watch/' },
     { label: 'Gather', href: '/gather/' },
     { label: 'Host', href: '/host/' },
+    { label: 'Your why', href: '/why/' },
     { label: 'About', href: '/about/' },
   ],
 };
