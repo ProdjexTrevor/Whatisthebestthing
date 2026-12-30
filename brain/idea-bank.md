@@ -60,7 +60,7 @@ Ask Claude to "capture an idea" and it will add a row for you.
 | G12 | Simple holiday traditions to start this year | new holiday traditions to start | activity | Small, repeatable traditions | — | scheduled |
 | G13 | New Year's Eve at home | new years eve party ideas at home | activity | A low-key NYE built around the question | — | scheduled |
 | G14 | The dinner that comes back every month | how to start a supper club | activity | Step-by-step; ties to Club Founder style | — | scheduled |
-| G15 | Game night ideas for adults | game night ideas for adults | activity | Ties to the game-types post | — | planned |
+| G15 | Game night ideas for adults | game night ideas for adults | activity | Ties to the game-types post | — | scheduled |
 | G16 | How to host a book club people actually come to | how to host a book club | activity | Format, picks, food, keeping it going | — | planned |
 | G17 | Galentine's and friends' night ideas | galentines day ideas | activity | Friends' night ideas for February | — | planned |
 
@@ -91,7 +91,7 @@ These explain the whole idea. Write them first — everything else links back to
 | X04 | Why we built Gather | photo sharing app for friends | essay | The story behind the app | — | idea |
 | X05 | The best thing that could happen today | christmas day reflection | essay | Short Christmas Day reflection | — | scheduled |
 | X06 | What is the best thing that could happen in 2027? | new year reflection questions | activity | New Year prompts | — | scheduled |
-| S01 | Life as a side-scroller | what kind of player are you in life | essay | Series intro (owner's idea, see On the burner) | — | planned |
+| S01 | Life as a side-scroller | what kind of player are you in life | essay | Series intro (owner's idea, see On the burner) | — | scheduled |
 | S02 | Speedrunners and collectors | — | essay | Series part 2 | — | planned |
 | S03 | Repeaters and action takers | — | essay | Series part 3 | — | planned |
 

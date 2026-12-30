@@ -529,6 +529,43 @@ ART['how-to-start-a-supper-club'] = ('butter', f"""
 <path d="M360 712 h880" {L}/>
 """, 'Line drawing of a soup pot with steam beside a calendar page with one date circled in coral')
 
+# Side-scroller — a simple platform level: stepped blocks, a dotted jump arc, coins, a coral flag
+def _block(x, y, s=80, fill=PAPER):
+    return f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="{fill}"/><rect x="{x}" y="{y}" width="{s}" height="{s}" {Lw(6)}/>'
+def _coin(cx, cy):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="18" ry="26" fill="{SUN}"/><ellipse cx="{cx}" cy="{cy}" rx="18" ry="26" {Lw(5)}/>'
+ART['what-kind-of-player-are-you-in-life'] = ('sage', f"""
+{sun(1180, 240, 40)}
+{_block(300, 620)}{_block(380, 620)}{_block(380, 540)}
+{_block(640, 420, fill=SUN)}{_block(720, 420)}{_block(800, 420, fill=SUN)}
+{_block(1000, 620)}{_block(1000, 540)}{_block(1080, 620)}
+{_coin(680, 340)}{_coin(760, 340)}{_coin(840, 340)}{_coin(560, 560)}
+<path d="M420 520 C480 300 600 300 650 400" fill="none" stroke="{CORAL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"/>
+<path d="M890 420 C950 360 1000 420 1040 520" fill="none" stroke="{CORAL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"/>
+<path d="M1260 700 V360" {L}/>
+<path d="M1260 370 l-110 40 l110 40 z" fill="{CORAL}"/><path d="M1260 370 l-110 40 l110 40 z" {Lw(6)}/>
+<circle cx="1260" cy="352" r="12" fill="{INK}"/>
+{horizon(700, 250, 1350)}
+""", 'Line drawing of a simple platform game level with stepped blocks, a dotted jump arc, yellow coins and a coral flag at the end')
+
+# Game night — cards, dice, a sand timer and a bowl of snacks, small sun above
+def _die(x, y, tilt, pips):
+    p = ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="9" fill="{INK}"/>' for dx, dy in pips)
+    return (f'<g transform="rotate({tilt} {x+50} {y+50})"><rect x="{x}" y="{y}" width="100" height="100" rx="16" fill="{PAPER}"/>'
+            f'<rect x="{x}" y="{y}" width="100" height="100" rx="16" {Lw(6)}/>{p}</g>')
+ART['game-night-ideas-for-adults'] = ('clay', f"""
+{sun(800, 230, 38)}
+<g transform="rotate(-10 470 520)"><rect x="380" y="400" width="180" height="250" rx="16" fill="{PAPER}"/><rect x="380" y="400" width="180" height="250" rx="16" {L}/></g>
+<g transform="rotate(6 520 520)"><rect x="430" y="400" width="180" height="250" rx="16" fill="{PAPER}"/><rect x="430" y="400" width="180" height="250" rx="16" {L}/>
+<circle cx="520" cy="525" r="34" fill="{CORAL}"/></g>
+{_die(680, 560, -12, [(25,25),(75,75)])}{_die(810, 580, 14, [(25,25),(50,50),(75,75)])}
+<path d="M960 380 h120 M960 680 h120 M975 380 c0 90 45 110 45 150 c0 40 -45 60 -45 150 M1065 380 c0 90 -45 110 -45 150 c0 40 45 60 45 150" {L}/>
+<path d="M990 640 c10 -30 50 -30 60 0 z" fill="{SUN}"/>
+<path d="M1130 600 h200 a100 100 0 0 1 -200 0 z" fill="{CORAL}"/><path d="M1130 600 h200 a100 100 0 0 1 -200 0 z" {L}/>
+<circle cx="1180" cy="586" r="14" fill="{SUN}"/><circle cx="1225" cy="580" r="14" fill="{SUN}"/><circle cx="1270" cy="588" r="14" fill="{SUN}"/>
+{horizon(712, 300, 1350)}
+""", 'Line drawing of a game table with a deck of cards, two dice, a yellow sand timer and a coral bowl of snacks, with a small sun above')
+
 def svg(slug):
     bg, body, _ = ART[slug]
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="{BG[bg]}"/>{body}</svg>'
