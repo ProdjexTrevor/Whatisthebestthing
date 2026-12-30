@@ -11,3 +11,4 @@ Written automatically by the scheduled-publish job each time posts go live.
 - 2026-12-23 — [Small traditions worth starting this year](https://www.imaginethebest.com/read/new-holiday-traditions-to-start/)
 - 2026-12-25 — [The best thing that could happen today](https://www.imaginethebest.com/read/christmas-day-reflection/)
 - 2026-12-28 — [What is the best thing that could happen in 2027?](https://www.imaginethebest.com/read/new-year-reflection-questions/)
+- 2026-12-30 — [New Year's Eve at home](https://www.imaginethebest.com/read/new-years-eve-party-ideas-at-home/)
